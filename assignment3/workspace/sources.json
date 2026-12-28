@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-28",
+  "provenance_notes": {
+    "upstream_original": "Unmodified course labs and starter files in ed-donner/agents@f940128bf4bd671159a85ff9cdecb18faebbe300 (MIT License, Copyright 2025 Ed Donner).",
+    "course_adaptation": "Pedagogical framing and Course Assistant catalog scenario (AI101 / DB201) from Dr. Paul Avrahami's Lecture 5 (הרצאה מספר 5.pptx, 16.12.2026).",
+    "new_work": "Multi-slide Hebrew RTL/LTR deck generator, four-levels-he-deck SKILL.md, deterministic acceptance validator, path containment guard, and bounded repair pipeline authored for Assignment 3."
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Course Lab 1 — LangChain Building Blocks (ChatOpenAI, Messages, @tool, bind_tools, Structured Output)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/1_lab1.ipynb",
+      "source_type": "course_lab",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Covers Layer 1 building blocks: ChatOpenAI invoke/stream, HumanMessage/AIMessage/ToolMessage, @tool decorator, bind_tools, manual tool execution loop, and with_structured_output."
+    },
+    {
+      "source_id": "S2",
+      "title": "Course Lab 2 — LangGraph Orchestration (StateGraph, Reducers, ToolNode, Conditional Edges, Memory)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/2_lab2.ipynb",
+      "source_type": "course_lab",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Covers Layer 2 explicit orchestration: TypedDict State, add_messages reducer, local graphs without LLM, ToolNode & tools_condition loop, MemorySaver/SqliteSaver checkpointing, and state history replay."
+    },
+    {
+      "source_id": "S3",
+      "title": "Course Lab 3 — LangChain Agents (create_agent, Checkpointer, response_format, Middleware)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/3_lab3.ipynb",
+      "source_type": "course_lab",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Covers Layer 3 create_agent: built-in model/tools loop over LangGraph, checkpointer memory, structured_response via response_format, and @wrap_tool_call / AgentMiddleware hooks."
+    },
+    {
+      "source_id": "S4",
+      "title": "Course Lab 4 — Deep Agents (create_deep_agent, FilesystemBackend, Sub-agents, Agent Skills)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/4_lab4.ipynb",
+      "source_type": "course_lab",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Covers Layer 4 create_deep_agent: planning todo tool, FilesystemBackend(virtual_mode=True), sub-agent delegation, and progressive-disclosure Agent Skills (SKILL.md)."
+    },
+    {
+      "source_id": "S5",
+      "title": "Course Lab 4 Starter Code — slide_kit.py (Single-Slide Voltway Template)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/slide_kit.py",
+      "source_type": "course_reference_code",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Original single-slide python-pptx builder (build_slide creates a new Presentation each call and overwrites outfile); base reference extended into multi-slide RTL/LTR deck builder."
+    },
+    {
+      "source_id": "S6",
+      "title": "Course Lab 4 Starter Skill — sandbox/skills/fleet-slide/SKILL.md",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/sandbox/skills/fleet-slide/SKILL.md",
+      "source_type": "course_reference_code",
+      "verified_date": "2026-12-28",
+      "attribution": "Ed Donner, agents repository (MIT License), commit f940128b",
+      "summary": "Original single-slide SKILL.md format with YAML frontmatter (name, description) and workflow instructions; baseline pattern expanded to four-levels-he-deck."
+    },
+    {
+      "source_id": "S7",
+      "title": "Deep Agents Documentation — Skills (Progressive Disclosure & SKILL.md Format)",
+      "url": "https://docs.langchain.com/oss/python/deepagents/skills",
+      "source_type": "official_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "LangChain Official Documentation",
+      "summary": "Official specification for Deep Agents Skills: YAML frontmatter discovery, backend virtual paths (skills=['/skills/']), progressive disclosure via read_file, and references/assets."
+    },
+    {
+      "source_id": "S8",
+      "title": "Deep Agents Documentation — Backends (StateBackend, FilesystemBackend, StoreBackend)",
+      "url": "https://docs.langchain.com/oss/python/deepagents/backends",
+      "source_type": "official_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "LangChain Official Documentation",
+      "summary": "Official documentation on Deep Agents storage backends, virtual_mode=True sandboxing for built-in file tools, and security boundaries for custom Python tools."
+    },
+    {
+      "source_id": "S9",
+      "title": "LangGraph Documentation — Graph API (StateGraph, Nodes, Edges, Reducers, Checkpointing)",
+      "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "source_type": "official_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "LangGraph Official Documentation",
+      "summary": "Official reference for StateGraph, START/END, conditional edges, reducers (add_messages, operator.add), recursion_limit, and checkpointers."
+    },
+    {
+      "source_id": "S10",
+      "title": "LangChain Documentation — Agents (create_agent, Middleware, Structured Output, HITL)",
+      "url": "https://docs.langchain.com/oss/python/langchain/agents",
+      "source_type": "official_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "LangChain Official Documentation",
+      "summary": "Official reference for create_agent, AgentMiddleware (before_model, wrap_tool_call, ModelCallLimitMiddleware, HumanInTheLoopMiddleware), and response_format."
+    },
+    {
+      "source_id": "S11",
+      "title": "python-pptx Official Documentation",
+      "url": "https://python-pptx.readthedocs.io/en/latest/",
+      "source_type": "library_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "python-pptx Maintainers (MIT License)",
+      "summary": "Official API reference for python-pptx Presentation, slides, shapes, tables, text frames, notes_slide, and OpenXML paragraph properties."
+    },
+    {
+      "source_id": "S12",
+      "title": "Git Official Documentation — git-tag",
+      "url": "https://git-scm.com/docs/git-tag",
+      "source_type": "official_docs",
+      "verified_date": "2026-12-28",
+      "attribution": "Git Official Documentation",
+      "summary": "Official reference for annotated Git tags (git tag -a), immutable submission freezing, and commit verification via git rev-parse."
+    },
+    {
+      "source_id": "S13",
+      "title": "Course Lecture 5 Slides — Building Agents with LangChain & LangGraph (Dr. Paul Avrahami)",
+      "url": "https://github.com/ed-donner/agents/tree/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph",
+      "source_type": "course_lecture",
+      "verified_date": "2026-12-28",
+      "attribution": "Dr. Paul Avrahami (Lecture 5: הרצאה מספר 5.pptx, 16.12.2026; adapted from ed-donner/agents 4_langchain_langgraph)",
+      "summary": "Course Lecture 5 Hebrew pedagogical framing of the four abstraction levels and the consistent Course Assistant running scenario (COURSE_DATA: AI101/DB201, course_lookup, LookupState, CourseReport)."
+    }
+  ]
+}

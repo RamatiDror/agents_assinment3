@@ -1,0 +1,43 @@
+# Secrets & local environment files (never commit real keys)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Virtual environments
+.venv/
+**/.venv/
+venv/
+env/
+
+# Python caches & test artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# OS, Office lockfiles & temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*.pptx
+~$*.docx
+
+# Temporary visual render frames and smoke scratch outputs
+assignment3/deliverables/renders/
+assignment3/workspace/tmp/
+assignment3/workspace/outputs/*smoke*.pptx
+
+# Course assignment prompt PDF kept locally outside git tracking
+מטלה מספר 3 (1).pdf

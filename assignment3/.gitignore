@@ -1,0 +1,33 @@
+# Secrets & local environment files (never commit real keys)
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS, Office lockfiles & temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*.pptx
+
+# Temporary visual render frames and smoke scratch outputs
+# (final PPTX, PDF, outlines, and verification reports ARE tracked)
+deliverables/renders/
+workspace/tmp/
+workspace/outputs/*smoke*.pptx
