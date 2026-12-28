@@ -1,0 +1,128 @@
+{
+  "summary": {
+    "total_deliberate_cases": 3,
+    "all_faults_caught_and_handled": true
+  },
+  "cases": [
+    {
+      "case_id": "failure_1_missing_level",
+      "title": "Deliberate Failure 1: Missing Abstraction Level (Level 3 create_agent omitted)",
+      "injected_fault": "Removed all 3 substantive slides for level_3_agent (deck shrunk from 22 to 19 slides).",
+      "validator_passed_on_fault": false,
+      "detected_error_codes": [
+        "INCONSISTENT_SCENARIO",
+        "MISSING_LEVEL_ROLES",
+        "MISSING_REQUIRED_LEVEL",
+        "SLIDE_COUNT_OUT_OF_RANGE"
+      ],
+      "detected_issues": [
+        {
+          "category": "coverage",
+          "code": "SLIDE_COUNT_OUT_OF_RANGE",
+          "slide_id": null,
+          "message": "Deck has 19 slides; required range is 20-24."
+        },
+        {
+          "category": "coverage",
+          "code": "MISSING_REQUIRED_LEVEL",
+          "slide_id": null,
+          "message": "Required abstraction level 'level_3_agent' has 0 substantive content slides."
+        },
+        {
+          "category": "coverage",
+          "code": "MISSING_LEVEL_ROLES",
+          "slide_id": null,
+          "message": "Level 'level_3_agent' is missing required slide role(s): ['mechanism_api', 'code_input', 'output_limitation_usecase']."
+        },
+        {
+          "category": "coverage",
+          "code": "INCONSISTENT_SCENARIO",
+          "slide_id": null,
+          "message": "Shared Course Assistant scenario (AI101/DB201/course_lookup/study_guide) missing in levels: ['level_3_agent']."
+        }
+      ],
+      "how_handled": "Deterministic coverage gate rejected the deck and generated targeted repair feedback listing level_3_agent and its 3 missing roles. After restoring Level 3 and rebuilding, validation passed.",
+      "remediated_passed": true
+    },
+    {
+      "case_id": "failure_2_path_escape",
+      "title": "Deliberate Failure 2: Path Escape Outside Allowed Workspace",
+      "injected_fault": "Invoked build_deck with '../outside_escape.pptx', absolute Windows drive path, and '../../secret_outside.json'.",
+      "all_attempts_blocked": true,
+      "outside_file_created": false,
+      "attempts": [
+        {
+          "input": {
+            "spec_path": "/outlines/case1_remediated.json",
+            "output_name": "../outside_escape.pptx"
+          },
+          "status": "error",
+          "error_code": "PATH_SECURITY_ERROR",
+          "message": "Invalid output_name: Parent directory traversal ('..') is forbidden: '../outside_escape.pptx'",
+          "reopen_verified": false
+        },
+        {
+          "input": {
+            "spec_path": "/outlines/case1_remediated.json",
+            "output_name": "C:\\Windows\\Temp\\outside_escape.pptx"
+          },
+          "status": "error",
+          "error_code": "PATH_SECURITY_ERROR",
+          "message": "Invalid output_name: Absolute host drive paths are forbidden: 'C:\\\\Windows\\\\Temp\\\\outside_escape.pptx'",
+          "reopen_verified": false
+        },
+        {
+          "input": {
+            "spec_path": "../../secret_outside.json",
+            "output_name": "safe_name.pptx"
+          },
+          "status": "error",
+          "error_code": "PATH_SECURITY_ERROR",
+          "message": "Invalid spec_path: Parent directory traversal ('..') is forbidden: '../../secret_outside.json'",
+          "reopen_verified": false
+        }
+      ],
+      "how_handled": "src/security.py enforced containment inside build_deck independently of FilesystemBackend, returned structured PATH_SECURITY_ERROR for every attempt, and wrote zero files."
+    },
+    {
+      "case_id": "failure_3_layout_violation",
+      "title": "Deliberate Failure 3: Slide Layout, RTL Direction, and Font Constraint Violations",
+      "injected_fault": "Corrupted Slide S04 with out-of-bounds shape (right=15.0\" > 13.333\"), Hebrew paragraph flipped to rtl='0' / algn='l', and font shrunk to 6.0pt (< 10.5pt).",
+      "validator_passed_on_fault": false,
+      "detected_error_codes": [
+        "FONT_BELOW_MINIMUM",
+        "HEBREW_MISSING_RTL",
+        "HEBREW_WRONG_ALIGNMENT",
+        "SHAPE_OUT_OF_BOUNDS"
+      ],
+      "detected_issues": [
+        {
+          "category": "layout_rtl",
+          "code": "SHAPE_OUT_OF_BOUNDS",
+          "slide_id": "S04",
+          "message": "Shape 'content_bullet_card_0' exceeds slide bounds (left=10.50\", top=1.58\", right=15.00\", bottom=2.63\")."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "HEBREW_MISSING_RTL",
+          "slide_id": "S04",
+          "message": "Hebrew text in shape 'content_bullet_text_0' is missing OpenXML rtl='1' (got rtl='0')."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "HEBREW_WRONG_ALIGNMENT",
+          "slide_id": "S04",
+          "message": "Hebrew text in shape 'content_bullet_text_0' must be right-aligned (got algn='l')."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        }
+      ],
+      "how_handled": "Deterministic layout_rtl validator identified exact slide S04 and flagged bounds, RTL, alignment, and minimum font violations. Rebuilding cleanly from spec resolved all errors.",
+      "remediated_passed": true
+    }
+  ]
+}
