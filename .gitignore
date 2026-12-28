@@ -37,7 +37,8 @@ desktop.ini
 # Temporary visual render frames and smoke scratch outputs
 assignment3/deliverables/renders/
 assignment3/workspace/tmp/
-assignment3/workspace/outputs/*smoke*.pptx
+assignment3/workspace/outputs/*smoke*
+assignment3/workspace/outlines/*smoke*
 
 # Course assignment prompt PDF kept locally outside git tracking
 מטלה מספר 3 (1).pdf

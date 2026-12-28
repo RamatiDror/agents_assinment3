@@ -30,4 +30,5 @@ desktop.ini
 # (final PPTX, PDF, outlines, and verification reports ARE tracked)
 deliverables/renders/
 workspace/tmp/
-workspace/outputs/*smoke*.pptx
+workspace/outputs/*smoke*
+workspace/outlines/*smoke*
