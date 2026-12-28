@@ -1,0 +1,12 @@
+{
+  "skill_read_verified": true,
+  "tool_calls": [
+    {
+      "name": "read_file",
+      "args": {
+        "file_path": "/skills/four-levels-he-deck/SKILL.md"
+      }
+    }
+  ],
+  "agent_answer": "1) **Allowed slide count range:** 20–24 slides (target 22).\n\n2) **Max automatic repair rounds:** 2 rounds (v1 and v2 after v0).\n\n3) **output_name constraint for build_deck:** Must be a bare `.pptx` filename only (e.g., `\"four_levels_v0.pptx\"`). No absolute host paths, drive letters, directory separators (`/` or `\\`), or `..` — path containment is enforced and violations return `PATH_SECURITY_ERROR`."
+}
