@@ -1,0 +1,77 @@
+{
+  "brief_id": "four-levels-he-deck-v1",
+  "title": "Four Abstraction Levels in LangChain, LangGraph, and Deep Agents",
+  "target_audience": "Third-year Computer Science / AI Systems undergraduate students",
+  "language": "he",
+  "target_slide_count": 22,
+  "min_slides": 20,
+  "max_slides": 24,
+  "learning_objectives": [
+    "Explain the four course abstraction levels: Building Blocks (ChatOpenAI/@tool), Orchestration (StateGraph), Agent (create_agent), and Agent Harness (create_deep_agent).",
+    "Trace one consistent Course Assistant scenario across all four levels to see what changes in code, control flow, state, and artifacts.",
+    "Distinguish what each higher level saves from what remains the developer's responsibility (permissions, validation, evidence, step/cost bounds).",
+    "Understand how this presentation itself is produced via a Deep Agent, a real SKILL.md, a multi-slide build_deck tool, deterministic checks, and bounded repair."
+  ],
+  "shared_scenario": {
+    "name": "Course Assistant reading a local catalog (AI101 / DB201)",
+    "catalog_records": {
+      "AI101": {
+        "name": "AI Engineering",
+        "prerequisite": "Python"
+      },
+      "DB201": {
+        "name": "Databases",
+        "prerequisite": "SQL"
+      }
+    },
+    "missing_example_code": "ZZ999",
+    "level_4_extension": "Extend the same Course Assistant scenario to reading /catalog.md and generating a structured Hebrew study guide (/study_guide.md) via FilesystemBackend and a Skill."
+  },
+  "required_levels": [
+    "level_1_building_blocks",
+    "level_2_orchestration",
+    "level_3_agent",
+    "level_4_deep_agent"
+  ],
+  "min_substantive_slides_per_level": 3,
+  "required_level_roles": [
+    "mechanism_api",
+    "code_input",
+    "output_limitation_usecase"
+  ],
+  "required_templates": [
+    "cover",
+    "explanation",
+    "architecture",
+    "code_example",
+    "outcome_limitation",
+    "comparison_table",
+    "process_diagram",
+    "summary",
+    "sources"
+  ],
+  "speaker_notes_word_range": {
+    "min": 20,
+    "max": 60
+  },
+  "allowed_source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+  ],
+  "pedagogical_guardrails": [
+    "Never present moving to a higher abstraction level as a guarantee of quality or mandatory for every system.",
+    "Explicitly separate locally measured code output (measured_local) from illustrative LLM output (illustrative_llm).",
+    "Keep Hebrew text RTL and concise; keep Python code LTR monospace with valid syntax."
+  ]
+}

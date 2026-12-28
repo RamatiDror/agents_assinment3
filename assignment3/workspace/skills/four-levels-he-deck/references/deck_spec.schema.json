@@ -1,0 +1,416 @@
+{
+  "$defs": {
+    "CardItem": {
+      "description": "Compact structured card used on explanation and summary slides.",
+      "properties": {
+        "heading": {
+          "minLength": 2,
+          "title": "Heading",
+          "type": "string"
+        },
+        "body": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Body",
+          "type": "array"
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Badge"
+        }
+      },
+      "required": [
+        "heading",
+        "body"
+      ],
+      "title": "CardItem",
+      "type": "object"
+    },
+    "CodeExampleBlock": {
+      "description": "Structured Python code example with explicit dependency, input, and output provenance.",
+      "properties": {
+        "code": {
+          "description": "Syntactically valid Python snippet",
+          "minLength": 10,
+          "title": "Code",
+          "type": "string"
+        },
+        "depends_on": {
+          "description": "Prerequisite code/state or 'standalone'",
+          "minLength": 2,
+          "title": "Depends On",
+          "type": "string"
+        },
+        "sample_input": {
+          "minLength": 2,
+          "title": "Sample Input",
+          "type": "string"
+        },
+        "expected_output": {
+          "minLength": 2,
+          "title": "Expected Output",
+          "type": "string"
+        },
+        "output_type": {
+          "enum": [
+            "measured_local",
+            "illustrative_llm"
+          ],
+          "title": "Output Type",
+          "type": "string"
+        },
+        "runnable_local": {
+          "default": false,
+          "title": "Runnable Local",
+          "type": "boolean"
+        },
+        "explanation_points": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Explanation Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "depends_on",
+        "sample_input",
+        "expected_output",
+        "output_type"
+      ],
+      "title": "CodeExampleBlock",
+      "type": "object"
+    },
+    "DiagramBlock": {
+      "description": "Structured vector diagram rendered via PowerPoint shapes and connectors.",
+      "properties": {
+        "direction": {
+          "enum": [
+            "vertical_stack",
+            "horizontal_flow"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/DiagramNode"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "callout": {
+          "default": "",
+          "title": "Callout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "nodes"
+      ],
+      "title": "DiagramBlock",
+      "type": "object"
+    },
+    "DiagramNode": {
+      "description": "Single node inside an architecture stack or horizontal process pipeline diagram.",
+      "properties": {
+        "label": {
+          "minLength": 2,
+          "title": "Label",
+          "type": "string"
+        },
+        "api": {
+          "default": "",
+          "title": "Api",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 2,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "detail"
+      ],
+      "title": "DiagramNode",
+      "type": "object"
+    },
+    "OutcomeLimitationBlock": {
+      "description": "Structured engineering analysis: result, savings, developer duties, limitation, use case.",
+      "properties": {
+        "expected_result": {
+          "minLength": 5,
+          "title": "Expected Result",
+          "type": "string"
+        },
+        "what_is_saved": {
+          "minLength": 5,
+          "title": "What Is Saved",
+          "type": "string"
+        },
+        "developer_responsibility": {
+          "minLength": 5,
+          "title": "Developer Responsibility",
+          "type": "string"
+        },
+        "limitation": {
+          "minLength": 5,
+          "title": "Limitation",
+          "type": "string"
+        },
+        "best_use_case": {
+          "minLength": 5,
+          "title": "Best Use Case",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_result",
+        "what_is_saved",
+        "developer_responsibility",
+        "limitation",
+        "best_use_case"
+      ],
+      "title": "OutcomeLimitationBlock",
+      "type": "object"
+    },
+    "SlideSpec": {
+      "description": "Schema for a single slide in outline.json.",
+      "properties": {
+        "id": {
+          "minLength": 2,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "default": "",
+          "title": "Subtitle",
+          "type": "string"
+        },
+        "level_or_topic": {
+          "enum": [
+            "intro",
+            "architecture",
+            "level_1_building_blocks",
+            "level_2_orchestration",
+            "level_3_agent",
+            "level_4_deep_agent",
+            "comparison",
+            "process",
+            "closing"
+          ],
+          "title": "Level Or Topic",
+          "type": "string"
+        },
+        "is_substantive_level_slide": {
+          "default": false,
+          "title": "Is Substantive Level Slide",
+          "type": "boolean"
+        },
+        "level_role": {
+          "default": "other",
+          "enum": [
+            "mechanism_api",
+            "code_input",
+            "output_limitation_usecase",
+            "other"
+          ],
+          "title": "Level Role",
+          "type": "string"
+        },
+        "slide_type": {
+          "enum": [
+            "cover",
+            "explanation",
+            "architecture",
+            "code_example",
+            "outcome_limitation",
+            "comparison_table",
+            "process_diagram",
+            "summary",
+            "sources"
+          ],
+          "title": "Slide Type",
+          "type": "string"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/$defs/CardItem"
+          },
+          "title": "Cards",
+          "type": "array"
+        },
+        "code_block": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeExampleBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outcome_block": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutcomeLimitationBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "table_block": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TableBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diagram_block": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiagramBlock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "speaker_notes": {
+          "minLength": 5,
+          "title": "Speaker Notes",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level_or_topic",
+        "slide_type",
+        "speaker_notes",
+        "source_ids"
+      ],
+      "title": "SlideSpec",
+      "type": "object"
+    },
+    "TableBlock": {
+      "description": "Structured table used on comparison_table and sources slides.",
+      "properties": {
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 2,
+          "title": "Headers",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "headers",
+        "rows"
+      ],
+      "title": "TableBlock",
+      "type": "object"
+    }
+  },
+  "description": "Complete structured presentation specification produced by the Deep Agent.",
+  "properties": {
+    "deck_title": {
+      "minLength": 3,
+      "title": "Deck Title",
+      "type": "string"
+    },
+    "deck_subtitle": {
+      "minLength": 3,
+      "title": "Deck Subtitle",
+      "type": "string"
+    },
+    "language": {
+      "const": "he",
+      "default": "he",
+      "title": "Language",
+      "type": "string"
+    },
+    "scenario_name": {
+      "minLength": 3,
+      "title": "Scenario Name",
+      "type": "string"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/SlideSpec"
+      },
+      "minItems": 1,
+      "title": "Slides",
+      "type": "array"
+    }
+  },
+  "required": [
+    "deck_title",
+    "deck_subtitle",
+    "scenario_name",
+    "slides"
+  ],
+  "title": "DeckSpec",
+  "type": "object"
+}

@@ -1,3 +1,3 @@
 """Assignment 3: Deep Agent & Skill multi-slide Hebrew presentation generator."""
 
-__all__ = ["config"]
+__all__ = ["config", "schema"]
