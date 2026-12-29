@@ -24,8 +24,8 @@
 
 # Deterministic Validation Report — FAILED
 
-- **Spec:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outlines\outline_v1.json`
-- **PPTX:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v1.pptx`
+- **Spec:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outlines\outline_v1.json`
+- **PPTX:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v1.pptx`
 - **Slides:** `21`
 - **Errors:** `2` | **Warnings:** `0`
 
@@ -47,6 +47,6 @@
 ## Issues Detected
 
 - **(ERROR)** `coverage/MISSING_REQUIRED_SLIDE_TYPE` Missing sources slide.
-- **(ERROR)** `file_integrity/PPTX_NOT_FOUND` Expected PPTX file does not exist: C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v1.pptx
+- **(ERROR)** `file_integrity/PPTX_NOT_FOUND` Expected PPTX file does not exist: <USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v1.pptx
 
 > Authoritative deterministic check report. Model feedback (verdict=True) alone does not prove valid PPTX structure, code syntax, or Hebrew RTL rendering.

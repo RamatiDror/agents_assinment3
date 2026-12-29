@@ -730,8 +730,8 @@ def main() -> int:
     json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md_out.write_text(render_markdown(report), encoding="utf-8")
 
-    print(f"Saved JSON report: {json_out}")
-    print(f"Saved MD report:   {md_out}")
+    print(f"Saved JSON report: {json_out.relative_to(PROJECT_ROOT)}")
+    print(f"Saved MD report:   {md_out.relative_to(PROJECT_ROOT)}")
     print("All faults caught and handled:", report["summary"]["all_faults_caught_and_handled"])
     return 0 if report["summary"]["all_faults_caught_and_handled"] else 1
 

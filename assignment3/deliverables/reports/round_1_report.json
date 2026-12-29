@@ -20,8 +20,8 @@
   },
   "validation": {
     "passed": false,
-    "spec_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v1.json",
-    "pptx_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
+    "spec_path": "<USER_HOME>\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v1.json",
+    "pptx_path": "<USER_HOME>\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
     "slide_count": 21,
     "error_count": 2,
     "warning_count": 0,
@@ -59,7 +59,7 @@
         "category": "file_integrity",
         "code": "PPTX_NOT_FOUND",
         "severity": "error",
-        "message": "Expected PPTX file does not exist: C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
+        "message": "Expected PPTX file does not exist: <USER_HOME>\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
         "slide_id": null
       }
     ],

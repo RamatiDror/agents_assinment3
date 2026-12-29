@@ -11,8 +11,8 @@
 
 # Deterministic Validation Report — FAILED
 
-- **Spec:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outlines\outline_v0.json`
-- **PPTX:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v0.pptx`
+- **Spec:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outlines\outline_v0.json`
+- **PPTX:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v0.pptx`
 - **Slides:** `14`
 - **Errors:** `11` | **Warnings:** `0`
 
@@ -42,6 +42,6 @@
 - **(ERROR)** `coverage/MISSING_REQUIRED_SLIDE_TYPE` Missing sources slide.
 - **(ERROR)** `coverage/MISSING_OBJECTIVES_SLIDE` Missing learning objectives / scenario explanation slide (level_or_topic='intro', slide_type='explanation').
 - **(ERROR)** `coverage/INCONSISTENT_SCENARIO` Shared Course Assistant scenario (AI101/DB201/course_lookup/study_guide) missing in levels: ['level_1_building_blocks'].
-- **(ERROR)** `file_integrity/PPTX_NOT_FOUND` Expected PPTX file does not exist: C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v0.pptx
+- **(ERROR)** `file_integrity/PPTX_NOT_FOUND` Expected PPTX file does not exist: <USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\workspace\outputs\four_levels_v0.pptx
 
 > Authoritative deterministic check report. Model feedback (verdict=True) alone does not prove valid PPTX structure, code syntax, or Hebrew RTL rendering.

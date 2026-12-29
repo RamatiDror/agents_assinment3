@@ -14,7 +14,7 @@ This project extends the Deep Agent + Skill presentation pattern from the course
 
 ### Distinction Between Original Code, Adaptations, and New Code
 1. **Original upstream code (not overwritten):** `slide_kit.py` (single-slide `build_slide` helper and Navy/Teal visual palette inspiration) and `fleet-slide/SKILL.md` in `ed-donner/agents`.
-2. **Adapted components:** `src/slide_kit_rtl.py` extends the `python-pptx` textbox/shape helper pattern and palette inspiration from `slide_kit.py` into a multi-slide Hebrew RTL + Python LTR presentation builder with 8 templates, speaker notes, and reopen verification.
+2. **Adapted components:** `src/slide_kit_rtl.py` extends the `python-pptx` textbox/shape helper pattern and palette inspiration from `slide_kit.py` into a multi-slide Hebrew RTL + Python LTR presentation builder with 9 templates, speaker notes, and reopen verification.
 3. **New original code:** `workspace/skills/four-levels-he-deck/SKILL.md` and `references/`, `src/schema.py`, `src/security.py`, `src/tools.py`, `src/validator.py`, `src/trace_logger.py`, `src/orchestrator.py`, `src/export_pdf.py`, `scripts/*`, `tests/*`, and `assignment_03.ipynb`.
 
 ## Course Lecture Reference

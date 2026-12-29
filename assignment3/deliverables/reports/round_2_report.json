@@ -14,8 +14,8 @@
   },
   "validation": {
     "passed": true,
-    "spec_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v2.json",
-    "pptx_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v2.pptx",
+    "spec_path": "<USER_HOME>\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v2.json",
+    "pptx_path": "<USER_HOME>\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v2.pptx",
     "slide_count": 22,
     "error_count": 0,
     "warning_count": 0,
