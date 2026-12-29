@@ -1,0 +1,87 @@
+{
+  "round": 1,
+  "round_type": "repair_round_1",
+  "outline_diff_from_previous": {
+    "compared": true,
+    "prev_slide_count": 14,
+    "curr_slide_count": 21,
+    "slides_added": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "slides_removed": [],
+    "slides_modified_count": 0,
+    "slides_modified": []
+  },
+  "validation": {
+    "passed": false,
+    "spec_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v1.json",
+    "pptx_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
+    "slide_count": 21,
+    "error_count": 2,
+    "warning_count": 0,
+    "category_summary": {
+      "coverage": {
+        "errors": 1,
+        "warnings": 0
+      },
+      "completeness": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "file_integrity": {
+        "errors": 1,
+        "warnings": 0
+      },
+      "layout_rtl": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "skill_evidence": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "issues": [
+      {
+        "category": "coverage",
+        "code": "MISSING_REQUIRED_SLIDE_TYPE",
+        "severity": "error",
+        "message": "Missing sources slide.",
+        "slide_id": null
+      },
+      {
+        "category": "file_integrity",
+        "code": "PPTX_NOT_FOUND",
+        "severity": "error",
+        "message": "Expected PPTX file does not exist: C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v1.pptx",
+        "slide_id": null
+      }
+    ],
+    "local_code_runs": [
+      {
+        "slide_id": "S05",
+        "passed": true,
+        "returncode": 0,
+        "stdout": "{'name': 'AI Engineering', 'prerequisite': 'Python'}\n{'error': 'Unknown course'}",
+        "stderr": "",
+        "expected_output": "{'name': 'AI Engineering', 'prerequisite': 'Python'}"
+      },
+      {
+        "slide_id": "S08",
+        "passed": true,
+        "returncode": 0,
+        "stdout": "AI Engineering: Python",
+        "stderr": "",
+        "expected_output": "AI Engineering: Python"
+      }
+    ],
+    "deterministic_authority_note": "Authoritative deterministic check report. Model feedback (verdict=True) alone does not prove valid PPTX structure, code syntax, or Hebrew RTL rendering."
+  },
+  "agent_final_message_preview": "Model call limits exceeded: run limit (5/5)"
+}

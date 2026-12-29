@@ -13,11 +13,11 @@
   },
   "limits": {
     "max_repair_rounds": 2,
-    "max_model_calls_per_round": 12,
-    "max_total_model_calls": 30,
-    "max_wall_clock_seconds": 360,
-    "llm_timeout_seconds": 90,
-    "llm_max_retries": 2,
+    "max_model_calls_per_round": 25,
+    "max_total_model_calls": 50,
+    "max_wall_clock_seconds": 900,
+    "llm_timeout_seconds": 75,
+    "llm_max_retries": 1,
     "llm_min_call_interval_sec": 2.0
   },
   "core_packages": {

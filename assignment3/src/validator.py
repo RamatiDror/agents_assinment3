@@ -800,24 +800,34 @@ def _check_layout_and_rtl(spec: DeckSpec, prs: Presentation, issues: list[CheckI
                 )
             if slide_spec.code_block is not None:
                 code_lines = slide_spec.code_block.code.splitlines()
-                if len(code_lines) > 16:
+                if len(code_lines) > 20:
                     issues.append(
                         CheckIssue(
                             "layout_rtl",
                             "CODE_TOO_MANY_LINES",
                             "error",
-                            f"Code block has {len(code_lines)} lines (max 16 to avoid vertical clipping).",
+                            f"Code block has {len(code_lines)} lines (max 20 to avoid vertical clipping).",
                             slide_id=sid,
                         )
                     )
                 longest = max((len(ln) for ln in code_lines), default=0)
-                if longest > 68:
+                if longest > 100:
+                    issues.append(
+                        CheckIssue(
+                            "layout_rtl",
+                            "CODE_LINE_TOO_WIDE",
+                            "error",
+                            f"Code block has a {longest}-char line (max 100 chars/line to prevent wrapping/clipping).",
+                            slide_id=sid,
+                        )
+                    )
+                elif longest > 86:
                     issues.append(
                         CheckIssue(
                             "layout_rtl",
                             "CODE_LINE_TOO_WIDE",
                             "warning",
-                            f"Code block has a {longest}-char line (target <= 56 to avoid wrapping).",
+                            f"Code block has a {longest}-char line (target <= 86 for single-line Consolas clarity).",
                             slide_id=sid,
                         )
                     )

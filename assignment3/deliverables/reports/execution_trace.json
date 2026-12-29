@@ -1,0 +1,1706 @@
+{
+  "summary": {
+    "final_status": "SUCCESS",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "elapsed_seconds": 424.42,
+    "generator_model_calls": 28,
+    "evaluator_model_calls": 0,
+    "tool_calls_total": 28,
+    "limits": {
+      "max_repair_rounds": 2,
+      "max_model_calls_per_round": 25,
+      "max_total_model_calls": 50,
+      "max_wall_clock_seconds": 900
+    },
+    "proofs": {
+      "skill_read_verified": true,
+      "brief_read_verified": true,
+      "sources_read_verified": true,
+      "outline_written_verified": true,
+      "build_deck_called_verified": true,
+      "outline_write_paths": [
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "/outlines/outline_v0.json",
+        "{'source_spec_path': '/outlines/outline_v0.json', 'target_spec_path': '/outlines/outline_v1.json'}",
+        "/outlines/outline_v1.json",
+        "/outlines/outline_v1.json",
+        "/outlines/outline_v1.json",
+        "/outlines/outline_v1.json",
+        "{'source_spec_path': '/outlines/outline_v1.json', 'target_spec_path': '/outlines/outline_v2.json'}",
+        "/outlines/outline_v2.json",
+        "/outlines/outline_v2.json"
+      ],
+      "build_deck_calls": [
+        {
+          "round": 2,
+          "args": {
+            "spec_path": "/outlines/outline_v2.json",
+            "output_name": "four_levels_v2.pptx"
+          },
+          "status": "ok",
+          "result_preview": "{\"status\": \"ok\", \"output_path\": \"<USER_HOME>\\\\Documents\\\\תואר\\\\שנה ג'\\\\סמסטר א\\\\Agents architecture\\\\מטלה 3\\\\assignment3\\\\workspace\\\\outputs\\\\four_levels_v2.pptx\", \"virtual_output_path\": \"/outputs/four_levels_v2.pptx\", \"spec_snapshot_path\": \"<USER_HOME>\\\\Documents\\\\תואר\\\\שנה ג'\\\\סמסטר א\\\\Agents architecture\\\\מטלה 3\\\\assignment3\\\\workspace\\\\outputs\\\\four_leve... <truncated, total_chars=697>"
+        }
+      ]
+    },
+    "termination_reason": "ALL_DETERMINISTIC_CHECKS_PASSED",
+    "winning_round": 2,
+    "rounds_executed": 3,
+    "repair_rounds_used": 2,
+    "final_validation_passed": true,
+    "final_error_count": 0,
+    "final_warning_count": 0
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-29T11:31:36Z",
+      "round": 0,
+      "event_type": "round_started",
+      "detail": {
+        "round": 0,
+        "target_outline": "/outlines/outline_v0.json",
+        "target_output": "four_levels_v0.pptx",
+        "resumed_existing_slides": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07"
+        ],
+        "remaining_model_calls": 50,
+        "remaining_wall_seconds": 898.7
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:31:36Z",
+      "round": 0,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 0,
+        "stage": "stage_3_S08_S10"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 1,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 9234,
+      "status": "ok",
+      "requested_tools": [
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/skills/four-levels-he-deck/SKILL.md"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "@@ lines 1-83 of 83 @@\n---\nname: four-levels-he-deck\ndescription: Create a complete technical Hebrew PowerPoint presentation (20-24 slides) explaining the four LangChain, LangGraph, and Deep Agents abstraction levels, using a consistent Course Assistant scenario, runnable/syntax-checked Python code, verified sources, RTL/LTR layout rules, deterministic valid... <truncated, total_chars=9774>"
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/sources.json"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "@@ lines 1-128 of 128 @@\n{\n  \"schema_version\": \"1.0\",\n  \"verified_date\": \"2026-12-28\",\n  \"provenance_notes\": {\n    \"upstream_original\": \"Unmodified course labs and starter files in ed-donner/agents@f940128bf4bd671159a85ff9cdecb18faebbe300 (MIT License, Copyright 2025 Ed Donner).\",\n    \"course_adaptation\": \"Pedagogical framing and Course Assistant catalog sce... <truncated, total_chars=8149>"
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/brief.json"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "@@ lines 1-77 of 77 @@\n{\n  \"brief_id\": \"four-levels-he-deck-v1\",\n  \"title\": \"Four Abstraction Levels in LangChain, LangGraph, and Deep Agents\",\n  \"target_audience\": \"Third-year Computer Science / AI Systems undergraduate students\",\n  \"language\": \"he\",\n  \"target_slide_count\": 22,\n  \"min_slides\": 20,\n  \"max_slides\": 24,\n  \"learning_objectives\": [\n    \"Explain ... <truncated, total_chars=2602>"
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/skills/four-levels-he-deck/references/course_api_facts.md"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "@@ lines 1-131 of 131 @@\n# Verified Course API Facts & Running Scenario Reference\n\n> **Provenance:** Pre-collected verified facts from `ed-donner/agents@f940128b` (`1_lab1.ipynb`–`4_lab4.ipynb`, `slide_kit.py`, `fleet-slide/SKILL.md`, MIT License), Dr. Paul Avrahami's Lecture 5 (`הרצאה מספר 5.pptx`, 16.12.2026), and official LangChain/LangGraph/Deep Agents d... <truncated, total_chars=12087>"
+    },
+    {
+      "timestamp": "2026-12-29T11:31:46Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/skills/four-levels-he-deck/references/slide_schema_contract.md"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "@@ lines 1-137 of 137 @@\n# Slide Schema Contract & 22-Slide Blueprint (`four-levels-he-deck`)\n\nThis reference defines the exact JSON structure expected by `src/schema.py` (`DeckSpec`) and rendered by `src/slide_kit_rtl.py` via `@tool build_deck(spec_path, output_name)`.\n\n---\n\n## 1. Top-Level `DeckSpec` JSON Object\n\n```json\n{\n  \"deck_title\": \"ארבע רמות ההפשטה... <truncated, total_chars=9814>"
+    },
+    {
+      "timestamp": "2026-12-29T11:31:52Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 2,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 6327,
+      "status": "ok",
+      "requested_tools": [
+        "init_outline"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:31:52Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "init_outline",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "deck_title": "ארבע רמות ההפשטה בבניית סוכני AI",
+        "deck_subtitle": "מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד",
+        "scenario_name": "עוזר קורס לקטלוג מקומי (AI101 / DB201)"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"slide_count\": 0}"
+    },
+    {
+      "timestamp": "2026-12-29T11:32:22Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 3,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 29920,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:32:22Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S08",
+            "title": "רמה 2: גרף מצב מקומי עם StateGraph",
+            "subtitle": "לולאת חיפוש קורס דטרמיניסטית ללא מודל, רצה מקומית",
+            "level_or_topic": "level_2_orchestration",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "מצב משותף בין צמתים באמצעות TypedDict",
+              "קצוות מותנים מנתבים בין מסלול קיים לחסר",
+              "הרצה מקומית מלאה ללא קריאות למודל"
+            ],
+            "code_block": {
+              "code": "from typing_extensions import TypedDict\nfrom langgraph.graph import StateGraph, START, END\nCOURSE_DATA = {\"AI101\": {\"name\": \"AI Engineering\", \"prerequisite\": \"Python\"}}\nclass LookupState(TypedDict):\n    code: str\n    facts: dict\n    answer:... <truncated, total_chars=814>",
+              "depends_on": "COURSE_DATA catalog defined above; no LLM required for local check",
+              "sample_input": "g.compile().invoke({\"code\": \"AI101\", \"facts\": {}, \"answer\": \"\"})",
+              "expected_output": "AI Engineering: Python",
+              "output_type": "measured_local",
+              "runnable_local": true,
+              "explanation_points": [
+                "המצב LookupState משותף לכל הצמתים בגרף",
+                "קצה מותנה מנתב ל־ok אם נמצאו עובדות או ל־miss אחרת",
+                "התוצאה מודפסת מקומית ללא מעורבות מודל שפה"
+              ]
+            },
+            "speaker_notes": "השקף מדגים גרף מצב מקומי של LangGraph שמחפש קורס בקטלוג AI101 ומחזיר את שם הקורס ותנאי הקדמה. הגרף רץ באופן דטרמיניסטי ללא קריאות למודל שפה, ומדגים איך צמתים וקצוות מותנים מחליפים לולאת כלים ידנית ברמה 1.",
+            "source_ids": [
+              "S2",
+              "S9",
+              "S13"
+            ]
+          },
+          {
+            "id": "S09",
+            "title": "רמה 2: תפוקות, מגבלות ומקרי שימוש",
+            "subtitle": "מה חוסך התזמור ומה נותר באחריות המפתח",
+            "level_or_topic": "level_2_orchestration",
+            "is_substantive_level_slide": true,
+            "level_role": "output_limitation_usecase",
+            "slide_type": "outcome_limitation",
+            "outcome_block": {
+              "expected_result": "קריאה עם קוד קיים AI101 מחזירה AI Engineering: Python; קוד חסר ZZ999 מחזיר Unknown course ללא המצאה.",
+              "what_is_saved": "ניהול מצב משותף, צומת ToolNode מוכן, קצוות מותנים הצהרתיים ושמירת מצב.",
+              "developer_responsibility": "הגדרת סכימת מצב, חיווט צמתים וקצוות, הגבלת צעדים, אימות קלטים וכללים עסקיים.",
+              "limitation": "קוד תשתית רב יותר מלולאת כלים פשוטה; TypedDict אינו מאמת טיפוסים בזמן ריצה.",
+              "best_use_case": "זרימות עבודה מרובות שלבים עם פיצול מפורש, ביקורתיות, אישור אנושי או פיצול מקביל והצטרפות."
+            },
+            "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 2, מה חוסך התזמור ביחס לרמה 1 ומה נותר באחריות המפתח. כולל מגבלת קוד תשתית ומקרי שימוש מתאימים כמו זרימות עבודה מרובות שלבים עם ביקורתיות.",
+            "source_ids": [
+              "S2",
+              "S9",
+              "S13"
+            ]
+          },
+          {
+            "id": "S10",
+            "title": "רמה 3: סוכן עם create_agent ולולאת כלים",
+            "subtitle": "לולאת מודל וכלים מובנית, זיכרון, פורמט תגובה ו־Middleware",
+            "level_or_topic": "level_3_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "mechanism_api",
+            "slide_type": "explanation",
+            "bullets": [
+              "create_agent מאחד לולאת מודל וכלים בגרף אחד",
+              "בודק זיכרון שומר מצב בין שיחות לפי thread_id",
+              "response_format ממלא אובייקט מובנה בתוצאה",
+              "Middleware מוסיף התנהגות חוצה־גרף ללא כתיבה מחדש"
+            ],
+            "speaker_notes": "השקף מציג את מנגנון רמה 3: create_agent יוצר גרף מוכן עם לולאת מודל וכלים אוטומטית, בודק זיכרון לשמירת מצב, פורמט תגובה מובנה ו־Middleware להתנהגות חוצה־גרף כמו הגבלת קריאות למודל.",
+            "source_ids": [
+              "S3",
+              "S10",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"upserted_ids\": [\"S08\", \"S09\", \"S10\"], \"total_slides_now\": 3, \"all_slide_ids\": [\"S08\", \"S09\", \"S10\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:32:29Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 4,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 7000,
+      "status": "ok",
+      "requested_tools": [
+        "read_file"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:32:29Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/outlines/outline_v0.json"
+      },
+      "duration_ms": 30,
+      "status": "ok",
+      "result_preview": "@@ lines 1-98 of 98 @@\n{\n  \"deck_title\": \"ארבע רמות ההפשטה בבניית סוכני AI\",\n  \"deck_subtitle\": \"מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד\",\n  \"language\": \"he\",\n  \"scenario_name\": \"עוזר קורס לקטלוג מקומי (AI101 / DB201)\",\n  \"slides\": [\n    {\n      \"id\": \"S08\",\n      \"title\": \"רמה 2: גרף מצב מקומי עם StateGraph\",\n      \"s... <truncated, total_chars=4941>"
+    },
+    {
+      "timestamp": "2026-12-29T11:32:43Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 5,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 13953,
+      "status": "ok",
+      "requested_tools": []
+    },
+    {
+      "timestamp": "2026-12-29T11:32:43Z",
+      "round": 0,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 0,
+        "stage": "stage_4_S11_S13"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:33:10Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 6,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 26329,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:33:10Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S11",
+            "title": "רמה 3: קוד סוכן עם create_agent ו־Middleware",
+            "subtitle": "לולאת כלים אוטומטית, זיכרון, פורמט תגובה וחסימת קריאות למודל",
+            "level_or_topic": "level_3_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש",
+              "create_agent מאחד לולאת מודל וכלים בגרף אחד",
+              "בודק זיכרון שומר מצב בין שיחות לפי thread_id"
+            ],
+            "code_block": {
+              "code": "from langchain.agents import create_agent\nfrom langchain.agents.middleware import (\n    wrap_tool_call, ModelCallLimitMiddleware\n)\nfrom langgraph.checkpoint.memory import InMemorySaver\n\n@wrap_tool_call\ndef trace_tool(req, handler):\n    prin... <truncated, total_chars=660>",
+              "depends_on": "llm and course_lookup from Level 1",
+              "sample_input": "agent.invoke({\"messages\": [...]}, config={\"configurable\": {\"thread_id\": \"conv-1\"}})",
+              "expected_output": "result['structured_response'] כCourseReport עם שם הקורס ותנאי הקדמה",
+              "output_type": "illustrative_llm",
+              "runnable_local": false,
+              "explanation_points": [
+                "trace_tool הוא middleware שנקרא לפני כל קריאה לכלי",
+                "ModelCallLimitMiddleware מגביל ל־8 קריאות מודל להפעלה",
+                "בודק הזיכרון מאפשר המשך שיחה באותו thread_id"
+              ]
+            },
+            "speaker_notes": "השקף מציג קוד illustrative של רמה 3: create_agent עם לולאת כלים אוטומטית, בודק זיכרון, פורמט תגובה מובנה ו־Middleware. מדגים ש־@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש עצמו.",
+            "source_ids": [
+              "S3",
+              "S10",
+              "S13"
+            ]
+          },
+          {
+            "id": "S12",
+            "title": "רמה 3: תפוקות, מגבלות ומקרי שימוש",
+            "subtitle": "מה חוסך הסוכן ומה נותר באחריות המפתח",
+            "level_or_topic": "level_3_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "output_limitation_usecase",
+            "slide_type": "outcome_limitation",
+            "outcome_block": {
+              "expected_result": "הסוכן מריץ לולאת מודל וכלים אוטומטית ומחזיר structured_response כCourseReport עם שם הקורס ותנאי הקדמה.",
+              "what_is_saved": "כתיבת לולאת מודל וכלים ידנית, חיווט StateGraph ו־ToolNode, ניהול זיכרון בסיסי.",
+              "developer_responsibility": "נכונות הכלים וארגז החול, בהירות הנחיית המערכת, גבולות קריאה ועלות, אימות עובדות ובדיקת כל וו של middleware.",
+              "limitation": "פחות שליטה מלאה בגרפים מרובי־ענפים מותאמים אישית בהשוואה ל־StateGraph גולמי; ווים של middleware לא תמיד נראים בתרשימי מבנה הגרף.",
+              "best_use_case": "עוזרים צ'אט אינטראקטיביים עם זיכרון ופלט מובנה, סוכנים הזקוקים לרישום, הגנת PII, אישור אנושי או הגבלת קריאות למודל."
+            },
+            "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 3, מה חוסך הסוכן ביחס לרמה 2 ומה נותר באחריות המפתח. כולל מגבלות של שליטה בגרף ומקרי שימוש מתאימים כמו צ'אטבוטים עם זיכרון ופלט מובנה.",
+            "source_ids": [
+              "S3",
+              "S10",
+              "S13"
+            ]
+          },
+          {
+            "id": "S13",
+            "title": "רמה 4: מסגרת סוכן עם create_deep_agent",
+            "subtitle": "תכנון משימות, קבצים וירטואליים, Skills Progressive Disclosure וסוכני משנה",
+            "level_or_topic": "level_4_deep_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "mechanism_api",
+            "slide_type": "explanation",
+            "bullets": [
+              "כלי תכנון משימות מובנה לפירוק עבודה מורכבת",
+              "FilesystemBackend במצב וירטואלי מול StateBackend ו־StoreBackend",
+              "Skills נטענות Progressive Disclosure דרך SKILL.md",
+              "סוכני משנה עם הקשר מבודד למשימות מיוחדות"
+            ],
+            "speaker_notes": "השקף מציג את מנגנון רמה 4: create_deep_agent עוטף לולאת סוכן במסגרת עבודה עם תכנון משימות, קבצים וירטואליים, Skills בטעינה מדורגת וסוכני משנה להאצלת משימות מיוחדות.",
+            "source_ids": [
+              "S4",
+              "S7",
+              "S8",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"partial_error\", \"error_code\": \"SLIDE_VALIDATION_ERROR\", \"saved_valid_ids\": [\"S12\", \"S13\"], \"total_slides_now\": 5, \"errors\": [\"Slide S11: code_block.code has 22 lines (max 20 lines to fit cleanly without vertical clipping).\"], \"message\": \"Valid slides were saved. Retry upsert_slides with ONLY the failed slide(s) fixed.\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:33:27Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 7,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 17625,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:33:27Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S11",
+            "title": "רמה 3: קוד סוכן עם create_agent ו־Middleware",
+            "subtitle": "לולאת כלים אוטומטית, זיכרון, פורמט תגובה וחסימת קריאות למודל",
+            "level_or_topic": "level_3_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש",
+              "create_agent מאחד לולאת מודל וכלים בגרף אחד",
+              "בודק זיכרון שומר מצב בין שיחות לפי thread_id"
+            ],
+            "code_block": {
+              "code": "from langchain.agents import create_agent\nfrom langchain.agents.middleware import wrap_tool_call, ModelCallLimitMiddleware\nfrom langgraph.checkpoint.memory import InMemorySaver\n\n@wrap_tool_call\ndef trace_tool(req, handler):\n    print(f\"Call... <truncated, total_chars=648>",
+              "depends_on": "llm and course_lookup from Level 1",
+              "sample_input": "agent.invoke({\"messages\": [...]}, config={\"configurable\": {\"thread_id\": \"conv-1\"}})",
+              "expected_output": "result['structured_response'] כCourseReport עם שם הקורס ותנאי הקדמה",
+              "output_type": "illustrative_llm",
+              "runnable_local": false,
+              "explanation_points": [
+                "trace_tool הוא middleware שנקרא לפני כל קריאה לכלי",
+                "ModelCallLimitMiddleware מגביל ל־8 קריאות מודל להפעלה",
+                "בודק הזיכרון מאפשר המשך שיחה באותו thread_id"
+              ]
+            },
+            "speaker_notes": "השקף מציג קוד illustrative של רמה 3: create_agent עם לולאת כלים אוטומטית, בודק זיכרון, פורמט תגובה מובנה ו־Middleware. מדגים ש־@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש עצמו.",
+            "source_ids": [
+              "S3",
+              "S10",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 47,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"upserted_ids\": [\"S11\"], \"total_slides_now\": 6, \"all_slide_ids\": [\"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:33:30Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 8,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 2765,
+      "status": "ok",
+      "requested_tools": [
+        "read_file"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:33:30Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/outlines/outline_v0.json"
+      },
+      "duration_ms": 47,
+      "status": "ok",
+      "result_preview": "@@ lines 1-189 of 189 @@\n{\n  \"deck_title\": \"ארבע רמות ההפשטה בבניית סוכני AI\",\n  \"deck_subtitle\": \"מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד\",\n  \"language\": \"he\",\n  \"scenario_name\": \"עוזר קורס לקטלוג מקומי (AI101 / DB201)\",\n  \"slides\": [\n    {\n      \"id\": \"S08\",\n      \"title\": \"רמה 2: גרף מצב מקומי עם StateGraph\",\n      ... <truncated, total_chars=9639>"
+    },
+    {
+      "timestamp": "2026-12-29T11:33:47Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 9,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 17217,
+      "status": "ok",
+      "requested_tools": []
+    },
+    {
+      "timestamp": "2026-12-29T11:33:47Z",
+      "round": 0,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 0,
+        "stage": "stage_5_S14_S17"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:34:21Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 10,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 33327,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:34:21Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S14",
+            "title": "רמה 4: קוד Deep Agent עם קבצים ו־Skills",
+            "subtitle": "קריאת קטלוג וכתיבת מדריך לימוד דרך FilesystemBackend וירטואלי",
+            "level_or_topic": "level_4_deep_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "משתמש ב־backend יחיד מסוג FilesystemBackend במצב וירטואלי",
+              "מיומנויות נטענות מ־/skills/ בגישה מדורגת",
+              "כותב קובץ מדריך לימוד לדיסק הווירטואלי"
+            ],
+            "code_block": {
+              "code": "from pathlib import Path\nfrom deepagents import create_deep_agent\nfrom deepagents.backends import FilesystemBackend\n\nws = Path('workspace').resolve()\nagent = create_deep_agent(\n    model=llm,\n    tools=[course_lookup],\n    backend=Filesyste... <truncated, total_chars=494>",
+              "depends_on": "llm and course_lookup from Level 1",
+              "sample_input": "agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"קרא /catalog.md וכתוב /study_guide.md\"}]})",
+              "expected_output": "קובץ /study_guide.md נכתב לדיסק הווירטואלי עם תוכן ל־AI101 ו־DB201",
+              "output_type": "illustrative_llm",
+              "runnable_local": false,
+              "explanation_points": [
+                "backend הוא פרמטר יחיד, לא רשימה של backends",
+                "virtual_mode=True מגביל גישה לדיסק הווירטואלי בלבד",
+                "מיומנויות נטענות Progressive Disclosure מ־SKILL.md"
+              ]
+            },
+            "speaker_notes": "השקף מציג קוד illustrative של רמה 4: create_deep_agent עם FilesystemBackend יחיד במצב וירטואלי, מיומנויות מ־/skills/, וקריאה לקרוא קטלוג ולכתוב מדריך לימוד לדיסק הווירטואלי.",
+            "source_ids": [
+              "S4",
+              "S7",
+              "S8",
+              "S13"
+            ]
+          },
+          {
+            "id": "S15",
+            "title": "רמה 4: תפוקות, מגבלות ומקרי שימוש",
+            "subtitle": "מה חוסך מסגרת הסוכן ומה נותר באחריות המפתח",
+            "level_or_topic": "level_4_deep_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "output_limitation_usecase",
+            "slide_type": "outcome_limitation",
+            "outcome_block": {
+              "expected_result": "קובץ /study_guide.md נכתב לדיסק הווירטואלי עם תוכן מובנה עבור AI101 ו־DB201, כולל תנאי קדמה וסיכום.",
+              "what_is_saved": "תכנון משימות מובנה, כלי קבצים, טעינת מיומנויות מדורגת והאצלה לסוכני משנה.",
+              "developer_responsibility": "כלי Python מותאמים אישית חייבים לאכוף בידוד נתיבים בעצמם; אימות פלט ו_boundary אבטחה.",
+              "limitation": "איחור גבוה יותר, עלות טוקנים ואי־דטרמיניזם; מיותר לשאלות מהירות או זרימות דטרמיניסטיות פשוטות.",
+              "best_use_case": "מחקר מרובה שלבים, יצירת דוחות או מדריכי לימוד, זרימות Artefacts עם ספרי הפעלה חוזרים (SKILL.md)."
+            },
+            "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 4, מה חוסך מסגרת הסוכן ביחס לרמה 3 ומה נותר באחריות המפתח, כולל בידוד נתיבים בכלים מותאמים אישית ומקרי שימוש מתאימים.",
+            "source_ids": [
+              "S4",
+              "S7",
+              "S8",
+              "S13"
+            ]
+          },
+          {
+            "id": "S16",
+            "title": "השוואה בין ארבע רמות ההפשטה",
+            "subtitle": "טבלה צד לצד של API, מה נחסך, אחריות מפתח, מגבלה ומתי לבחור",
+            "level_or_topic": "comparison",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "comparison_table",
+            "table_block": {
+              "headers": [
+                "רמה",
+                "API מרכזי",
+                "מה נחסך",
+                "אחריות המפתח",
+                "מתי לבחור"
+              ],
+              "rows": [
+                [
+                  "אבני בניין",
+                  "ChatOpenAI / @tool",
+                  "חיבור אחיד למודל וכלים",
+                  "לולאה, מצב ושגיאות",
+                  "קריאה בודדת או חילוץ מובנה"
+                ],
+                [
+                  "תזמור",
+                  "StateGraph / TypedDict",
+                  "ניהול מצב ו־ToolNode מוכן",
+                  "חיווט צמתים וקצוות",
+                  "זרימות מרובות שלבים עם פיצול"
+                ],
+                [
+                  "סוכן",
+                  "create_agent / Middleware",
+                  "לולאת כלים אוטומטית",
+                  "נכונות כלים וגבולות עלות",
+                  "עוזר צ'אט עם זיכרון ופלט מובנה"
+                ],
+                [
+                  "מסגרת סוכן",
+                  "create_deep_agent / Skills",
+                  "תכנון, קבצים וסוכני משנה",
+                  "בידוד נתיבים ואימות פלט",
+                  "מחקר מרובה שלבים ויצירת Artefacts"
+                ]
+              ]
+            },
+            "speaker_notes": "השקף מציג טבלת השוואה בין ארבע הרמות: API מרכזי, מה נחסך בכל רמה, אחריות שנשארת למפתח, מגבלות ומתי לבחור בכל רמה. מדגיש שמעבר לרמה גבוהה אינו מבטיח איכות.",
+            "source_ids": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S13"
+            ]
+          },
+          {
+            "id": "S17",
+            "title": "מדריך בחירה ואנטי־פטרנים",
+            "subtitle": "רמה גבוהה יותר אינה ערובה לאיכות ואינה חובה בכל מערכת",
+            "level_or_topic": "comparison",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "explanation",
+            "bullets": [
+              "בחרו ברמה הנמוכה ביותר שמספיקה למשימה שלכם",
+              "רמה גבוהה יותר מוסיפה עלות, איחור ואי־דטרמיניזם",
+              "אל תעברו לרמה גבוהה רק בגלל שהיא קיימת",
+              "בדקו תמיד פלט של מודל — סכימה אינה אמת עובדתית"
+            ],
+            "speaker_notes": "השקף מציג מדריך מעשי לבחירת רמת הפשטה מתאימה ואנטי־פטרנים נפוצים. מדגיש שרמה גבוהה יותר אינה ערובה לאיכות ואינה חובה בכל מערכת, ושיש תמיד לאמת פלט מודל.",
+            "source_ids": [
+              "S4",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"partial_error\", \"error_code\": \"SLIDE_VALIDATION_ERROR\", \"saved_valid_ids\": [\"S15\", \"S16\", \"S17\"], \"total_slides_now\": 9, \"errors\": [\"Slide S14: code_block.code has a 105-char line (max 86 chars/line so code does not wrap or clip in Consolas 10pt).\"], \"message\": \"Valid slides were saved. Retry upsert_slides with ONLY the failed slide(s) fixed.\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:34:35Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 11,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 14063,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:34:35Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S14",
+            "title": "רמה 4: קוד Deep Agent עם קבצים ו־Skills",
+            "subtitle": "קריאת קטלוג וכתיבת מדריך לימוד דרך FilesystemBackend וירטואלי",
+            "level_or_topic": "level_4_deep_agent",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "משתמש ב־backend יחיד מסוג FilesystemBackend במצב וירטואלי",
+              "מיומנויות נטענות מ־/skills/ בגישה מדורגת",
+              "כותב קובץ מדריך לימוד לדיסק הווירטואלי"
+            ],
+            "code_block": {
+              "code": "from pathlib import Path\nfrom deepagents import create_deep_agent\nfrom deepagents.backends import FilesystemBackend\n\nws = Path('workspace').resolve()\nagent = create_deep_agent(\n    model=llm,\n    tools=[course_lookup],\n    backend=Filesyste... <truncated, total_chars=479>",
+              "depends_on": "llm and course_lookup from Level 1",
+              "sample_input": "agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"קרא /catalog.md\"}]})",
+              "expected_output": "קובץ /study_guide.md נכתב לדיסק הווירטואלי עם תוכן ל־AI101 ו־DB201",
+              "output_type": "illustrative_llm",
+              "runnable_local": false,
+              "explanation_points": [
+                "backend הוא פרמטר יחיד, לא רשימה של backends",
+                "virtual_mode=True מגביל גישה לדיסק הווירטואלי בלבד",
+                "מיומנויות נטענות Progressive Disclosure מ־SKILL.md"
+              ]
+            },
+            "speaker_notes": "השקף מציג קוד illustrative של רמה 4: create_deep_agent עם FilesystemBackend יחיד במצב וירטואלי, מיומנויות מ־/skills/, וקריאה לקרוא קטלוג ולכתוב מדריך לימוד לדיסק הווירטואלי.",
+            "source_ids": [
+              "S4",
+              "S7",
+              "S8",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"upserted_ids\": [\"S14\"], \"total_slides_now\": 10, \"all_slide_ids\": [\"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:34:38Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 12,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 2562,
+      "status": "ok",
+      "requested_tools": [
+        "read_file"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:34:38Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/outlines/outline_v0.json"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "@@ lines 1-341 of 341 @@\n{\n  \"deck_title\": \"ארבע רמות ההפשטה בבניית סוכני AI\",\n  \"deck_subtitle\": \"מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד\",\n  \"language\": \"he\",\n  \"scenario_name\": \"עוזר קורס לקטלוג מקומי (AI101 / DB201)\",\n  \"slides\": [\n    {\n      \"id\": \"S08\",\n      \"title\": \"רמה 2: גרף מצב מקומי עם StateGraph\",\n      ... <truncated, total_chars=15683>"
+    },
+    {
+      "timestamp": "2026-12-29T11:34:50Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 13,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 12327,
+      "status": "ok",
+      "requested_tools": []
+    },
+    {
+      "timestamp": "2026-12-29T11:34:50Z",
+      "round": 0,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 0,
+        "stage": "stage_6_S18_S22_and_build"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:35:29Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 14,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 39202,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:35:29Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": "[{\"id\": \"S18\", \"title\": \"איך נבנתה המצגת הזו\", \"subtitle\": \"הרחבת slide_kit.py ו־fleet-slide ל־four-levels-he-deck/SKILL.md ולכלי build_deck\", \"level_or_topic\": \"process\", \"is_substantive_level_slide\": false, \"level_role\": \"other\", \"slide_t... <truncated, total_chars=5056>"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "{\"status\": \"error\", \"error_code\": \"INVALID_SLIDES_JSON\", \"message\": \"slides string could not be parsed as JSON list: Expecting ',' delimiter: line 1 column 3582 (char 3581)\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:35:45Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 15,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 16031,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:35:45Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S18",
+            "title": "איך נבנתה המצגת הזו",
+            "subtitle": "הרחבת slide_kit.py ו־fleet-slide ל־four-levels-he-deck/SKILL.md ולכלי build_deck",
+            "level_or_topic": "process",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "explanation",
+            "bullets": [
+              "slide_kit.py המקורי יוצר מצגת חדשה בכל קריאה ומחליף את הקובץ",
+              "fleet-slide/SKILL.md מוגבל לשקף יחיד בלבד, לא מצגת מלאה",
+              "ההרחבה בונה מצגת אחת מרובת שקפים עם build_deck ושומרת פעם אחת"
+            ],
+            "speaker_notes": "השקף מסביר איך המצגת נוצרה על ידי הרחבת קוד ההתחלה של הקורס: slide_kit.py הפך לכלי build_deck שבונה מצגת אחת עם כל השקפים, ו־fleet-slide/SKILL.md הפך ל־four-levels-he-deck/SKILL.md השולט בזרימת העבודה המלאה.",
+            "source_ids": [
+              "S5",
+              "S6",
+              "S11"
+            ]
+          },
+          {
+            "id": "S19",
+            "title": "צינור יצירה אוטומטי של המצגת",
+            "subtitle": "ממסמך דרישות ו־SKILL.md דרך בנייה, בדיקות ותיקון עד לשני סבבים",
+            "level_or_topic": "process",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "process_diagram",
+            "diagram_block": {
+              "direction": "horizontal_flow",
+              "nodes": [
+                {
+                  "label": "brief.json + SKILL.md",
+                  "api": "קלט",
+                  "detail": "מטרות, תרחיש, כללי RTL/LTR"
+                },
+                {
+                  "label": "outline.json",
+                  "api": "מפרט",
+                  "detail": "22 שקפים במבנה JSON מאומת"
+                },
+                {
+                  "label": "build_deck",
+                  "api": "בנייה",
+                  "detail": "יוצר מצגת PPTX אחת עם RTL/LTR"
+                },
+                {
+                  "label": "בודק דטרמיניסטי",
+                  "api": "בדיקה",
+                  "detail": "מאמת קוד, מקורות, הערות מרצה"
+                },
+                {
+                  "label": "תיקון עד 2 סבבים",
+                  "api": "תיקון",
+                  "detail": "תיקון ממוקד ובנייה מחדש"
+                }
+              ],
+              "callout": "כל תיקון עובר דרך מפרט ה־JSON ובנייה מחדש של המצגת, לא תיקון ידני של הקובץ."
+            },
+            "speaker_notes": "השקף מציג את צינור היצירה האוטומטי: ממסמך הדרישות ו־SKILL.md דרך מפרט השקפים, כלי הבנייה build_deck, הבודק הדטרמיניסטי ותיקון של עד שני סבבים. כל תיקון עובר דרך המפרט ובנייה מחדש.",
+            "source_ids": [
+              "S11",
+              "S13"
+            ]
+          },
+          {
+            "id": "S20",
+            "title": "בדיקות דטרמיניסטיות וכשלונות מכוונים",
+            "subtitle": "בידוד נתיבים, 3 מקרי כישלון מכוונים, ולמה verdict=True לבדו אינו מספיק",
+            "level_or_topic": "process",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "outcome_limitation",
+            "outcome_block": {
+              "expected_result": "המצגת נבנית ונפתחת מחדש בהצלחה, כל השקפים עומדים במגבלות התווים והמילים.",
+              "what_is_saved": "בדיקות תחביר Python, בדיקת מקורות, ספירת מילים בהערות מרצה, אימות פתיחת קובץ PPTX.",
+              "developer_responsibility": "כלים מותאמים אישית חייבים לאכוף בידוד נתיבים בעצמם; לא לסמוך על verdict=True של המודל בלבד.",
+              "limitation": "בדיקות דטרמיניסטיות לא תופסות בעיות עריכה בעברית או הצגה ב־PDF.",
+              "best_use_case": "אימות אוטומטי של מצגות שנוצרו על ידי סוכן לפני הגשה סופית."
+            },
+            "speaker_notes": "השקף מסביר את הבדיקות הדטרמיניסטיות: תחביר Python, מקורות תקינים, ספירת מילים בהערות מרצה, ואימות פתיחת קובץ ה־PPTX. כולל שלושה מקרי כישלון מכוונים ולמה verdict=True של המודל לבדו אינו מספיק.",
+            "source_ids": [
+              "S11",
+              "S12",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"upserted_ids\": [\"S18\", \"S19\", \"S20\"], \"total_slides_now\": 13, \"all_slide_ids\": [\"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:35:59Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 16,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 13250,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:35:59Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": "[{\"id\": \"S21\", \"title\": \"מסקנות הנדסיות מרכזיות\", \"subtitle\": \"מה שלמדנו מארבע רמות ההפשטה בבניית סוכני AI\", \"level_or_topic\": \"closing\", \"is_substantive_level_slide\": false, \"level_role\": \"other\", \"slide_type\": \"summary\", \"bullets\": [\"בחרו... <truncated, total_chars=2242>"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "{\"status\": \"error\", \"error_code\": \"INVALID_SLIDES_JSON\", \"message\": \"slides string could not be parsed as JSON list: Expecting ',' delimiter: line 1 column 768 (char 767)\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:36:03Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 17,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 4655,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:36:03Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": [
+          {
+            "id": "S21",
+            "title": "מסקנות הנדסיות מרכזיות",
+            "subtitle": "מה שלמדנו מארבע רמות ההפשטה בבניית סוכני AI",
+            "level_or_topic": "closing",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "summary",
+            "bullets": [
+              "בחרו ברמה הנמוכה ביותר שמספיקה למשימה",
+              "רמה גבוהה יותר חוסכת קוד תשתית אך מוסיפה עלות ואיחור",
+              "רמה גבוהה יותר אינה ערובה לאיכות ואינה חובה",
+              "אמתו תמיד פלט של מודל — סכימה אינה אמת עובדתית"
+            ],
+            "speaker_notes": "השקף מסכם את המסקנות ההנדסיות המרכזיות מארבע רמות ההפשטה: בחירת הרמה המתאימה, פשרה בין חיסכון בקוד לעלות ואיחור, ורמה גבוהה אינה ערובה לאיכות. חשוב תמיד לאמת פלט של מודל.",
+            "source_ids": [
+              "S4",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 46,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v0.json\", \"upserted_ids\": [\"S21\"], \"total_slides_now\": 14, \"all_slide_ids\": [\"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\", \"S21\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:36:13Z",
+      "round": 0,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 18,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 9563,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:36:13Z",
+      "round": 0,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v0.json",
+        "slides": "[{\"id\": \"S22\", \"title\": \"מקורות מאומתים וייחוס\", \"subtitle\": \"טבלת מקורות S1-S13 עם קישורים, ייחוס MIT להרצאה 5 של ד\"ר אברהםי\", \"level_or_topic\": \"closing\", \"is_substantive_level_slide\": false, \"level_role\": \"other\", \"slide_type\": \"sources\"... <truncated, total_chars=1592>"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "{\"status\": \"error\", \"error_code\": \"INVALID_SLIDES_JSON\", \"message\": \"slides string could not be parsed as JSON list: Expecting ',' delimiter: line 1 column 118 (char 117)\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:36:16Z",
+      "round": 0,
+      "event_type": "round_validated",
+      "detail": {
+        "round": 0,
+        "passed": false,
+        "error_count": 11,
+        "warning_count": 0,
+        "slide_count": 14,
+        "diff_modified_slides": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:36:16Z",
+      "round": 1,
+      "event_type": "round_started",
+      "detail": {
+        "round": 1,
+        "target_outline": "/outlines/outline_v1.json",
+        "target_output": "four_levels_v1.pptx",
+        "resumed_existing_slides": [],
+        "remaining_model_calls": 32,
+        "remaining_wall_seconds": 618.9
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:36:16Z",
+      "round": 1,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 1,
+        "stage": "repair_round_1"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:36:21Z",
+      "round": 1,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 19,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 4969,
+      "status": "ok",
+      "requested_tools": [
+        "copy_outline"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:36:21Z",
+      "round": 1,
+      "event_type": "tool_call",
+      "tool_name": "copy_outline",
+      "args": {
+        "source_spec_path": "/outlines/outline_v0.json",
+        "target_spec_path": "/outlines/outline_v1.json"
+      },
+      "duration_ms": 47,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"source_virtual_path\": \"/outlines/outline_v0.json\", \"target_virtual_path\": \"/outlines/outline_v1.json\", \"slide_count\": 14}"
+    },
+    {
+      "timestamp": "2026-12-29T11:36:40Z",
+      "round": 1,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 20,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 18797,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:36:40Z",
+      "round": 1,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v1.json",
+        "slides": [
+          {
+            "id": "S01",
+            "title": "ארבע רמות ההפשטה בבניית סוכני AI",
+            "subtitle": "מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד",
+            "level_or_topic": "intro",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "cover",
+            "bullets": [
+              "קורס ארכיטקטורת סוכני AI",
+              "שנה ג׳ מדעי המחשב",
+              "מטלה 3 — מצגת בעברית RTL/LTR"
+            ],
+            "speaker_notes": "שקף כותרת למצגת על ארבע רמות ההפשטה בבניית סוכני AI: אבני בניין, תזמור, סוכן ומסגרת סוכן, בתרחיש עוזר קורס אחד.",
+            "source_ids": [
+              "S13"
+            ]
+          },
+          {
+            "id": "S02",
+            "title": "מטרות למידה ותרחיש עוזר קורס",
+            "subtitle": "ארבע הרמות, תרחיש עקבי עם קטלוג AI101/DB201 וקוד חסר ZZ999",
+            "level_or_topic": "intro",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "explanation",
+            "bullets": [
+              "הסבר על ארבע רמות ההפשטה בקורס",
+              "מעקב אחר תרחיש עוזר קורס אחד בכל ארבע הרמות",
+              "הבחנה בין מה שחוסך כל רמה ומה נותר באחריות המפתח",
+              "הבנת אופן הפקת המצגת באמצעות סוכן עמוק ובדיקות דטרמיניסטיות"
+            ],
+            "speaker_notes": "השקף מציג את מטרות הלמידה של המצגת ואת תרחיש עוזר הקורס העקבי עם קטלוג AI101 ו־DB201 וקוד חסר ZZ999 שמלווה את כל ארבע רמות ההפשטה.",
+            "source_ids": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S13"
+            ]
+          },
+          {
+            "id": "S03",
+            "title": "ארכיטקטורת ארבע הרמות",
+            "subtitle": "ערימה של ארבע שכבות עם מחליף שליטה מול נוחות",
+            "level_or_topic": "architecture",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "architecture",
+            "diagram_block": {
+              "direction": "vertical_stack",
+              "nodes": [
+                {
+                  "label": "רמה 4: מסגרת סוכן",
+                  "api": "create_deep_agent",
+                  "detail": "תכנון, FilesystemBackend, Skills, סוכני משנה"
+                },
+                {
+                  "label": "רמה 3: סוכן",
+                  "api": "create_agent",
+                  "detail": "לולאת כלים מוכנה, זיכרון, Middleware"
+                },
+                {
+                  "label": "רמה 2: תזמור",
+                  "api": "StateGraph",
+                  "detail": "TypedDict, צמתים, קצוות מותנים, בדיקת זיכרון"
+                },
+                {
+                  "label": "רמה 1: אבני בניין",
+                  "api": "ChatOpenAI / @tool",
+                  "detail": "הודעות, כלי מחובר, פלט מובנה"
+                }
+              ],
+              "callout": "מעבר לרמה גבוהה חוסך קוד תשתית, אך אינו מבטיח איכות ואינו חובה בכל מערכת."
+            },
+            "speaker_notes": "השקף מציג את ארכיטקטורת ארבע הרמות כערימה אנכית מרמה 1 אבני בניין עד רמה 4 מסגרת סוכן, עם מחליף בין שליטה לנוחות בכל מעבר לרמה גבוהה יותר.",
+            "source_ids": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 16,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v1.json\", \"upserted_ids\": [\"S01\", \"S02\", \"S03\"], \"total_slides_now\": 17, \"all_slide_ids\": [\"S01\", \"S02\", \"S03\", \"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\", \"S21\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:37:01Z",
+      "round": 1,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 21,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 21031,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:37:01Z",
+      "round": 1,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v1.json",
+        "slides": [
+          {
+            "id": "S04",
+            "title": "רמה 1: אבני בניין — ChatOpenAI, הודעות וכלים",
+            "subtitle": "המודל מציע קריאות לכלי, הקוד מפעיל אותן — לא ההפך",
+            "level_or_topic": "level_1_building_blocks",
+            "is_substantive_level_slide": true,
+            "level_role": "mechanism_api",
+            "slide_type": "explanation",
+            "bullets": [
+              "ChatOpenAI שולח הודעות ומקבל AIMessage בחזרה",
+              "@tool עוטף פונקציה עם סכימת קלט ומסמך הסבר",
+              "bind_tools חושף את סכימת הכלי למודל",
+              "הלולאה הידנית מפעילה את הכלי ומחזירה ToolMessage"
+            ],
+            "speaker_notes": "השקף מציג את מנגנון רמה 1: ChatOpenAI שולח הודעות ומקבל AIMessage, @tool עוטף פונקציה עם סכימת קלט, bind_tools חושף את סכימת הכלי למודל, והקוד מפעיל את הכלי באופן ידני.",
+            "source_ids": [
+              "S1",
+              "S13"
+            ]
+          },
+          {
+            "id": "S05",
+            "title": "רמה 1: קוד מקומי לחיפוש קורס עם course_lookup",
+            "subtitle": "בדיקה דטרמיניסטית מקומית ללא קריאות למודל שפה",
+            "level_or_topic": "level_1_building_blocks",
+            "is_substantive_level_slide": true,
+            "level_role": "code_input",
+            "slide_type": "code_example",
+            "bullets": [
+              "@tool יוצר סכימת קלט מטיפוס code: str",
+              "קורס לא קיים מחזיר שגיאת קטלוג מפורשת",
+              "ניתן לבדוק את הלוגיקה העסקית מקומית"
+            ],
+            "code_block": {
+              "code": "from langchain_core.tools import tool\nCOURSE_DATA = {\"AI101\": {\"name\": \"AI Engineering\", \"prerequisite\": \"Python\"}}\n\n@tool\ndef course_lookup(code: str) -> dict:\n    \"\"\"Look up a course by its code.\"\"\"\n    return COURSE_DATA.get(code.upper()... <truncated, total_chars=365>",
+              "depends_on": "COURSE_DATA catalog defined above; no LLM required for local check",
+              "sample_input": "course_lookup.invoke({'code': 'ai101'})",
+              "expected_output": "{'name': 'AI Engineering', 'prerequisite': 'Python'}",
+              "output_type": "measured_local",
+              "runnable_local": true,
+              "explanation_points": [
+                "המדקורטור @tool מייצר סכימת קלט מטיפוס code: str",
+                "קורס לא קיים מחזיר שגיאת קטלוג מפורשת ללא המצאה",
+                "ניתן לבדוק את הלוגיקה העסקית מקומית לפני חיבור מודל"
+              ]
+            },
+            "speaker_notes": "השקף מדגים את כלי course_lookup של רמה 1 עם @tool שמחפש קורס בקטלוג AI101 ומחזיר את פרטיו, או שגיאת קטלוג מפורשת עבור קוד חסר כמו ZZ999. הרצה מקומית מלאה ללא מודל שפה.",
+            "source_ids": [
+              "S1",
+              "S13"
+            ]
+          },
+          {
+            "id": "S06",
+            "title": "רמה 1: תפוקות, מגבלות ומקרי שימוש",
+            "subtitle": "מה חוסך חיבור המודל ומה נותר באחריות המפתח",
+            "level_or_topic": "level_1_building_blocks",
+            "is_substantive_level_slide": true,
+            "level_role": "output_limitation_usecase",
+            "slide_type": "outcome_limitation",
+            "outcome_block": {
+              "expected_result": "קריאה ראשונה מחזירה AIMessage עם tool_calls; לאחר הזרקת ToolMessage המודל מנסח תשובה בעברית.",
+              "what_is_saved": "ממשק אחיד לקריאות מודל, סכימות כלים ופלט מובנה בין ספקים.",
+              "developer_responsibility": "כתיבת לולאת הכלים, ניהול היסטוריית שיחה, טיפול בשגיאות ואימות עובדות.",
+              "limitation": "אין זיכרון מובנה או לולאה אוטומטית; תהליך מרובה שלבים מסתבך מהר.",
+              "best_use_case": "סיווג, חילוץ פלט מובנה, או צעד מודל בודד בצינור קוד דטרמיניסטי."
+            },
+            "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 1, מה חוסך חיבור המודל ומה נותר באחריות המפתח. כולל מגבלת חוסר זיכרון מובנה ומקרי שימוש מתאימים כמו סיווג וחילוץ פלט מובנה.",
+            "source_ids": [
+              "S1",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v1.json\", \"upserted_ids\": [\"S04\", \"S05\", \"S06\"], \"total_slides_now\": 20, \"all_slide_ids\": [\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\", \"S21\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:37:19Z",
+      "round": 1,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 22,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 18281,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:37:19Z",
+      "round": 1,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v1.json",
+        "slides": "[{\"id\": \"S07\", \"title\": \"רמה 2: תזמור עם StateGraph — מנגנון ו־API\", \"subtitle\": \"TypedDict מצב, צמתים, קצוות מותנים, ToolNode ובדיקת זיכרון\", \"level_or_topic\": \"level_2_orchestration\", \"is_substantive_level_slide\": true, \"level_role\": \"mec... <truncated, total_chars=2289>"
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"error\", \"error_code\": \"INVALID_SLIDES_JSON\", \"message\": \"slides string could not be parsed as JSON list: Expecting ',' delimiter: line 1 column 815 (char 814)\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:37:25Z",
+      "round": 1,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 23,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 5577,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:37:25Z",
+      "round": 1,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v1.json",
+        "slides": [
+          {
+            "id": "S07",
+            "title": "רמה 2: תזמור עם StateGraph — מנגנון ו־API",
+            "subtitle": "TypedDict מצב, צמתים, קצוות מותנים, ToolNode ובדיקת זיכרון",
+            "level_or_topic": "level_2_orchestration",
+            "is_substantive_level_slide": true,
+            "level_role": "mechanism_api",
+            "slide_type": "explanation",
+            "bullets": [
+              "מצב משותף בין צמתים באמצעות TypedDict",
+              "מצטברים מגדירים איך עדכונים מתמזגים למצב",
+              "קצוות מותנים מנתבים בין מסלולים בגרף",
+              "בדיקת זיכרון שומרת מצב לפי thread_id"
+            ],
+            "speaker_notes": "השקף מציג את מנגנון רמה 2: StateGraph עם TypedDict כמצב משותף, צמתים שמחזירים עדכון חלקי, מצטברים למיזוג עדכונים, קצוות מותנים לניתוב, ToolNode ללולאת כלים ובדיקת זיכרון לשמירת מצב.",
+            "source_ids": [
+              "S2",
+              "S9",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 31,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v1.json\", \"upserted_ids\": [\"S07\"], \"total_slides_now\": 21, \"all_slide_ids\": [\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\", \"S21\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:37:31Z",
+      "round": 1,
+      "event_type": "round_validated",
+      "detail": {
+        "round": 1,
+        "passed": false,
+        "error_count": 2,
+        "warning_count": 0,
+        "slide_count": 21,
+        "diff_modified_slides": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:37:31Z",
+      "round": 2,
+      "event_type": "round_started",
+      "detail": {
+        "round": 2,
+        "target_outline": "/outlines/outline_v2.json",
+        "target_output": "four_levels_v2.pptx",
+        "resumed_existing_slides": [],
+        "remaining_model_calls": 27,
+        "remaining_wall_seconds": 543.8
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:37:31Z",
+      "round": 2,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 2,
+        "stage": "repair_round_2"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:37:34Z",
+      "round": 2,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 24,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 3281,
+      "status": "ok",
+      "requested_tools": [
+        "copy_outline"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:37:35Z",
+      "round": 2,
+      "event_type": "tool_call",
+      "tool_name": "copy_outline",
+      "args": {
+        "source_spec_path": "/outlines/outline_v1.json",
+        "target_spec_path": "/outlines/outline_v2.json"
+      },
+      "duration_ms": 45,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"source_virtual_path\": \"/outlines/outline_v1.json\", \"target_virtual_path\": \"/outlines/outline_v2.json\", \"slide_count\": 21}"
+    },
+    {
+      "timestamp": "2026-12-29T11:37:45Z",
+      "round": 2,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 25,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 10187,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:37:45Z",
+      "round": 2,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v2.json",
+        "slides": "[{\"id\": \"S22\", \"title\": \"מקורות מאומתים וייחוס\", \"subtitle\": \"טבלת מקורות S1-S13 עם קישורים, ייחוס MIT להרצאה 5 של ד\"ר אברהםי\", \"level_or_topic\": \"closing\", \"is_substantive_level_slide\": false, \"level_role\": \"other\", \"slide_type\": \"sources\"... <truncated, total_chars=1592>"
+      },
+      "duration_ms": 0,
+      "status": "ok",
+      "result_preview": "{\"status\": \"error\", \"error_code\": \"INVALID_SLIDES_JSON\", \"message\": \"slides string could not be parsed as JSON list: Expecting ',' delimiter: line 1 column 118 (char 117)\"}"
+    },
+    {
+      "timestamp": "2026-12-29T11:38:09Z",
+      "round": 2,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 26,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 23782,
+      "status": "ok",
+      "requested_tools": [
+        "upsert_slides"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:38:09Z",
+      "round": 2,
+      "event_type": "tool_call",
+      "tool_name": "upsert_slides",
+      "args": {
+        "spec_path": "/outlines/outline_v2.json",
+        "slides": [
+          {
+            "id": "S22",
+            "title": "מקורות מאומתים וייחוס",
+            "subtitle": "טבלת מקורות S1-S13 עם קישורים וייחוס MIT",
+            "level_or_topic": "closing",
+            "is_substantive_level_slide": false,
+            "level_role": "other",
+            "slide_type": "sources",
+            "table_block": {
+              "headers": [
+                "מזהה",
+                "כותר",
+                "סוג",
+                "קישור"
+              ],
+              "rows": [
+                [
+                  "S1",
+                  "מעבדה 1",
+                  "קורס מעבדה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S2",
+                  "מעבדה 2",
+                  "קורס מעבדה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S3",
+                  "מעבדה 3",
+                  "קורס מעבדה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S4",
+                  "מעבדה 4",
+                  "קורס מעבדה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S5",
+                  "slide_kit.py",
+                  "קוד הפניה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S6",
+                  "fleet-slide/SKILL.md",
+                  "קוד הפניה",
+                  "github.com/ed-donner/agents"
+                ],
+                [
+                  "S7",
+                  "Deep Agents Skills",
+                  "תיעוד רשמי",
+                  "docs.langchain.com"
+                ],
+                [
+                  "S8",
+                  "Deep Agents Backends",
+                  "תיעוד רשמי",
+                  "docs.langchain.com"
+                ],
+                [
+                  "S9",
+                  "LangGraph Graph API",
+                  "תיעוד רשמי",
+                  "docs.langchain.com"
+                ],
+                [
+                  "S10",
+                  "LangChain Agents",
+                  "תיעוד רשמי",
+                  "docs.langchain.com"
+                ],
+                [
+                  "S11",
+                  "python-pptx",
+                  "תיעוד ספרייה",
+                  "python-pptx.readthedocs.io"
+                ],
+                [
+                  "S12",
+                  "Git git-tag",
+                  "תיעוד רשמי",
+                  "git-scm.com"
+                ],
+                [
+                  "S13",
+                  "הרצאה 5 ד\"ר אברהםי",
+                  "הרצאת קורס",
+                  "github.com/ed-donner/agents"
+                ]
+              ]
+            },
+            "speaker_notes": "השקף מציג את טבלת המקורות המאומתים S1 עד S13 עם קישורים וייחוס MIT למאגר ed-donner/agents במחויט f940128b והרצאה 5 של ד\"ר פול אברהםי מתאריך 28 בדצמבר 2026.",
+            "source_ids": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8",
+              "S9",
+              "S10",
+              "S11",
+              "S12",
+              "S13"
+            ]
+          }
+        ]
+      },
+      "duration_ms": 15,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"virtual_path\": \"/outlines/outline_v2.json\", \"upserted_ids\": [\"S22\"], \"total_slides_now\": 22, \"all_slide_ids\": [\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\", \"S09\", \"S10\", \"S11\", \"S12\", \"S13\", \"S14\", \"S15\", \"S16\", \"S17\", \"S18\", \"S19\", \"S20\", \"S21\", \"S22\"], \"advisory_warnings\": []}"
+    },
+    {
+      "timestamp": "2026-12-29T11:38:15Z",
+      "round": 2,
+      "event_type": "round_validated",
+      "detail": {
+        "round": 2,
+        "passed": false,
+        "error_count": 1,
+        "warning_count": 0,
+        "slide_count": 22,
+        "diff_modified_slides": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:39:32Z",
+      "round": 2,
+      "event_type": "stage_started",
+      "detail": {
+        "round": 2,
+        "stage": "repair_round_2_build_deck_completion"
+      }
+    },
+    {
+      "timestamp": "2026-12-29T11:39:35Z",
+      "round": 2,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 27,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 3280,
+      "status": "ok",
+      "requested_tools": [
+        "build_deck"
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T11:39:36Z",
+      "round": 2,
+      "event_type": "tool_call",
+      "tool_name": "build_deck",
+      "args": {
+        "spec_path": "/outlines/outline_v2.json",
+        "output_name": "four_levels_v2.pptx"
+      },
+      "duration_ms": 1172,
+      "status": "ok",
+      "result_preview": "{\"status\": \"ok\", \"output_path\": \"<USER_HOME>\\\\Documents\\\\תואר\\\\שנה ג'\\\\סמסטר א\\\\Agents architecture\\\\מטלה 3\\\\assignment3\\\\workspace\\\\outputs\\\\four_levels_v2.pptx\", \"virtual_output_path\": \"/outputs/four_levels_v2.pptx\", \"spec_snapshot_path\": \"<USER_HOME>\\\\Documents\\\\תואר\\\\שנה ג'\\\\סמסטר א\\\\Agents architecture\\\\מטלה 3\\\\assignment3\\\\workspace\\\\outputs\\\\four_leve... <truncated, total_chars=697>"
+    },
+    {
+      "timestamp": "2026-12-29T11:39:42Z",
+      "round": 2,
+      "event_type": "model_call",
+      "role": "generator",
+      "call_index": 28,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "duration_ms": 5562,
+      "status": "ok",
+      "requested_tools": []
+    },
+    {
+      "timestamp": "2026-12-29T11:39:49Z",
+      "round": 2,
+      "event_type": "round_validated",
+      "detail": {
+        "round": 2,
+        "passed": true,
+        "error_count": 0,
+        "warning_count": 0,
+        "slide_count": 22
+      }
+    }
+  ]
+}

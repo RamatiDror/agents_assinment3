@@ -1,0 +1,798 @@
+{
+  "deck_title": "ארבע רמות ההפשטה בבניית סוכני AI",
+  "deck_subtitle": "מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד",
+  "language": "he",
+  "scenario_name": "עוזר קורס לקטלוג מקומי (AI101 / DB201)",
+  "slides": [
+    {
+      "id": "S01",
+      "title": "ארבע רמות ההפשטה בבניית סוכני AI",
+      "subtitle": "מ־ChatOpenAI ו־StateGraph ועד create_agent ו־Deep Agents — בתרחיש עוזר קורס אחד",
+      "level_or_topic": "intro",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "cover",
+      "bullets": [
+        "קורס ארכיטקטורת סוכני AI",
+        "שנה ג׳ מדעי המחשב",
+        "מטלה 3 — מצגת בעברית RTL/LTR"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "שקף כותרת למצגת על ארבע רמות ההפשטה בבניית סוכני AI: אבני בניין, תזמור, סוכן ומסגרת סוכן, בתרחיש עוזר קורס אחד.",
+      "source_ids": [
+        "S13"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "מטרות למידה ותרחיש עוזר קורס",
+      "subtitle": "ארבע הרמות, תרחיש עקבי עם קטלוג AI101/DB201 וקוד חסר ZZ999",
+      "level_or_topic": "intro",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "explanation",
+      "bullets": [
+        "הסבר על ארבע רמות ההפשטה בקורס",
+        "מעקב אחר תרחיש עוזר קורס אחד בכל ארבע הרמות",
+        "הבחנה בין מה שחוסך כל רמה ומה נותר באחריות המפתח",
+        "הבנת אופן הפקת המצגת באמצעות סוכן עמוק ובדיקות דטרמיניסטיות"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את מטרות הלמידה של המצגת ואת תרחיש עוזר הקורס העקבי עם קטלוג AI101 ו־DB201 וקוד חסר ZZ999 שמלווה את כל ארבע רמות ההפשטה.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S13"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "ארכיטקטורת ארבע הרמות",
+      "subtitle": "ערימה של ארבע שכבות עם מחליף שליטה מול נוחות",
+      "level_or_topic": "architecture",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "architecture",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": {
+        "direction": "vertical_stack",
+        "nodes": [
+          {
+            "label": "רמה 4: מסגרת סוכן",
+            "api": "create_deep_agent",
+            "detail": "תכנון, FilesystemBackend, Skills, סוכני משנה"
+          },
+          {
+            "label": "רמה 3: סוכן",
+            "api": "create_agent",
+            "detail": "לולאת כלים מוכנה, זיכרון, Middleware"
+          },
+          {
+            "label": "רמה 2: תזמור",
+            "api": "StateGraph",
+            "detail": "TypedDict, צמתים, קצוות מותנים, בדיקת זיכרון"
+          },
+          {
+            "label": "רמה 1: אבני בניין",
+            "api": "ChatOpenAI / @tool",
+            "detail": "הודעות, כלי מחובר, פלט מובנה"
+          }
+        ],
+        "callout": "מעבר לרמה גבוהה חוסך קוד תשתית, אך אינו מבטיח איכות ואינו חובה בכל מערכת."
+      },
+      "speaker_notes": "השקף מציג את ארכיטקטורת ארבע הרמות כערימה אנכית מרמה 1 אבני בניין עד רמה 4 מסגרת סוכן, עם מחליף בין שליטה לנוחות בכל מעבר לרמה גבוהה יותר.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S13"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "רמה 1: אבני בניין — ChatOpenAI, הודעות וכלים",
+      "subtitle": "המודל מציע קריאות לכלי, הקוד מפעיל אותן — לא ההפך",
+      "level_or_topic": "level_1_building_blocks",
+      "is_substantive_level_slide": true,
+      "level_role": "mechanism_api",
+      "slide_type": "explanation",
+      "bullets": [
+        "ChatOpenAI שולח הודעות ומקבל AIMessage בחזרה",
+        "@tool עוטף פונקציה עם סכימת קלט ומסמך הסבר",
+        "bind_tools חושף את סכימת הכלי למודל",
+        "הלולאה הידנית מפעילה את הכלי ומחזירה ToolMessage"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את מנגנון רמה 1: ChatOpenAI שולח הודעות ומקבל AIMessage, @tool עוטף פונקציה עם סכימת קלט, bind_tools חושף את סכימת הכלי למודל, והקוד מפעיל את הכלי באופן ידני.",
+      "source_ids": [
+        "S1",
+        "S13"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "רמה 1: קוד מקומי לחיפוש קורס עם course_lookup",
+      "subtitle": "בדיקה דטרמיניסטית מקומית ללא קריאות למודל שפה",
+      "level_or_topic": "level_1_building_blocks",
+      "is_substantive_level_slide": true,
+      "level_role": "code_input",
+      "slide_type": "code_example",
+      "bullets": [
+        "@tool יוצר סכימת קלט מטיפוס code: str",
+        "קורס לא קיים מחזיר שגיאת קטלוג מפורשת",
+        "ניתן לבדוק את הלוגיקה העסקית מקומית"
+      ],
+      "cards": [],
+      "code_block": {
+        "code": "from langchain_core.tools import tool\nCOURSE_DATA = {\"AI101\": {\"name\": \"AI Engineering\", \"prerequisite\": \"Python\"}}\n\n@tool\ndef course_lookup(code: str) -> dict:\n    \"\"\"Look up a course by its code.\"\"\"\n    return COURSE_DATA.get(code.upper(), {\"error\": \"Unknown course\"})\n\nprint(course_lookup.invoke({\"code\": \"AI101\"}))\nprint(course_lookup.invoke({\"code\": \"ZZ999\"}))",
+        "depends_on": "COURSE_DATA catalog defined above; no LLM required for local check",
+        "sample_input": "course_lookup.invoke({'code': 'ai101'})",
+        "expected_output": "{'name': 'AI Engineering', 'prerequisite': 'Python'}",
+        "output_type": "measured_local",
+        "runnable_local": true,
+        "explanation_points": [
+          "המדקורטור @tool מייצר סכימת קלט מטיפוס code: str",
+          "קורס לא קיים מחזיר שגיאת קטלוג מפורשת ללא המצאה",
+          "ניתן לבדוק את הלוגיקה העסקית מקומית לפני חיבור מודל"
+        ]
+      },
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מדגים את כלי course_lookup של רמה 1 עם @tool שמחפש קורס בקטלוג AI101 ומחזיר את פרטיו, או שגיאת קטלוג מפורשת עבור קוד חסר כמו ZZ999. הרצה מקומית מלאה ללא מודל שפה.",
+      "source_ids": [
+        "S1",
+        "S13"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "רמה 1: תפוקות, מגבלות ומקרי שימוש",
+      "subtitle": "מה חוסך חיבור המודל ומה נותר באחריות המפתח",
+      "level_or_topic": "level_1_building_blocks",
+      "is_substantive_level_slide": true,
+      "level_role": "output_limitation_usecase",
+      "slide_type": "outcome_limitation",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": {
+        "expected_result": "קריאה ראשונה מחזירה AIMessage עם tool_calls; לאחר הזרקת ToolMessage המודל מנסח תשובה בעברית.",
+        "what_is_saved": "ממשק אחיד לקריאות מודל, סכימות כלים ופלט מובנה בין ספקים.",
+        "developer_responsibility": "כתיבת לולאת הכלים, ניהול היסטוריית שיחה, טיפול בשגיאות ואימות עובדות.",
+        "limitation": "אין זיכרון מובנה או לולאה אוטומטית; תהליך מרובה שלבים מסתבך מהר.",
+        "best_use_case": "סיווג, חילוץ פלט מובנה, או צעד מודל בודד בצינור קוד דטרמיניסטי."
+      },
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 1, מה חוסך חיבור המודל ומה נותר באחריות המפתח. כולל מגבלת חוסר זיכרון מובנה ומקרי שימוש מתאימים כמו סיווג וחילוץ פלט מובנה.",
+      "source_ids": [
+        "S1",
+        "S13"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "רמה 2: תזמור עם StateGraph — מנגנון ו־API",
+      "subtitle": "TypedDict מצב, צמתים, קצוות מותנים, ToolNode ובדיקת זיכרון",
+      "level_or_topic": "level_2_orchestration",
+      "is_substantive_level_slide": true,
+      "level_role": "mechanism_api",
+      "slide_type": "explanation",
+      "bullets": [
+        "מצב משותף בין צמתים באמצעות TypedDict",
+        "מצטברים מגדירים איך עדכונים מתמזגים למצב",
+        "קצוות מותנים מנתבים בין מסלולים בגרף",
+        "בדיקת זיכרון שומרת מצב לפי thread_id"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את מנגנון רמה 2: StateGraph עם TypedDict כמצב משותף, צמתים שמחזירים עדכון חלקי, מצטברים למיזוג עדכונים, קצוות מותנים לניתוב, ToolNode ללולאת כלים ובדיקת זיכרון לשמירת מצב.",
+      "source_ids": [
+        "S2",
+        "S9",
+        "S13"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "רמה 2: גרף מצב מקומי עם StateGraph",
+      "subtitle": "לולאת חיפוש קורס דטרמיניסטית ללא מודל, רצה מקומית",
+      "level_or_topic": "level_2_orchestration",
+      "is_substantive_level_slide": true,
+      "level_role": "code_input",
+      "slide_type": "code_example",
+      "bullets": [
+        "מצב משותף בין צמתים באמצעות TypedDict",
+        "קצוות מותנים מנתבים בין מסלול קיים לחסר",
+        "הרצה מקומית מלאה ללא קריאות למודל"
+      ],
+      "cards": [],
+      "code_block": {
+        "code": "from typing_extensions import TypedDict\nfrom langgraph.graph import StateGraph, START, END\nCOURSE_DATA = {\"AI101\": {\"name\": \"AI Engineering\", \"prerequisite\": \"Python\"}}\nclass LookupState(TypedDict):\n    code: str\n    facts: dict\n    answer: str\ndef lookup(s: LookupState) -> dict:\n    return {\"facts\": COURSE_DATA.get(s[\"code\"], {})}\ndef ok(s: LookupState) -> dict:\n    return {\"answer\": f\"{s['facts']['name']}: {s['facts']['prerequisite']}\"}\ng = StateGraph(LookupState)\ng.add_node(\"lookup\", lookup); g.add_node(\"ok\", ok)\ng.add_node(\"miss\", lambda s: {\"answer\": \"Unknown course\"})\ng.add_edge(START, \"lookup\"); g.add_edge(\"ok\", END); g.add_edge(\"miss\", END)\ng.add_conditional_edges(\"lookup\", lambda s: \"ok\" if s[\"facts\"] else \"miss\")\nprint(g.compile().invoke({\"code\": \"AI101\", \"facts\": {}, \"answer\": \"\"})[\"answer\"])",
+        "depends_on": "COURSE_DATA catalog defined above; no LLM required for local check",
+        "sample_input": "g.compile().invoke({\"code\": \"AI101\", \"facts\": {}, \"answer\": \"\"})",
+        "expected_output": "AI Engineering: Python",
+        "output_type": "measured_local",
+        "runnable_local": true,
+        "explanation_points": [
+          "המצב LookupState משותף לכל הצמתים בגרף",
+          "קצה מותנה מנתב ל־ok אם נמצאו עובדות או ל־miss אחרת",
+          "התוצאה מודפסת מקומית ללא מעורבות מודל שפה"
+        ]
+      },
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מדגים גרף מצב מקומי של LangGraph שמחפש קורס בקטלוג AI101 ומחזיר את שם הקורס ותנאי הקדמה. הגרף רץ באופן דטרמיניסטי ללא קריאות למודל שפה, ומדגים איך צמתים וקצוות מותנים מחליפים לולאת כלים ידנית ברמה 1.",
+      "source_ids": [
+        "S2",
+        "S9",
+        "S13"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "רמה 2: תפוקות, מגבלות ומקרי שימוש",
+      "subtitle": "מה חוסך התזמור ומה נותר באחריות המפתח",
+      "level_or_topic": "level_2_orchestration",
+      "is_substantive_level_slide": true,
+      "level_role": "output_limitation_usecase",
+      "slide_type": "outcome_limitation",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": {
+        "expected_result": "קריאה עם קוד קיים AI101 מחזירה AI Engineering: Python; קוד חסר ZZ999 מחזיר Unknown course ללא המצאה.",
+        "what_is_saved": "ניהול מצב משותף, צומת ToolNode מוכן, קצוות מותנים הצהרתיים ושמירת מצב.",
+        "developer_responsibility": "הגדרת סכימת מצב, חיווט צמתים וקצוות, הגבלת צעדים, אימות קלטים וכללים עסקיים.",
+        "limitation": "קוד תשתית רב יותר מלולאת כלים פשוטה; TypedDict אינו מאמת טיפוסים בזמן ריצה.",
+        "best_use_case": "זרימות עבודה מרובות שלבים עם פיצול מפורש, ביקורתיות, אישור אנושי או פיצול מקביל והצטרפות."
+      },
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 2, מה חוסך התזמור ביחס לרמה 1 ומה נותר באחריות המפתח. כולל מגבלת קוד תשתית ומקרי שימוש מתאימים כמו זרימות עבודה מרובות שלבים עם ביקורתיות.",
+      "source_ids": [
+        "S2",
+        "S9",
+        "S13"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "רמה 3: סוכן עם create_agent ולולאת כלים",
+      "subtitle": "לולאת מודל וכלים מובנית, זיכרון, פורמט תגובה ו־Middleware",
+      "level_or_topic": "level_3_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "mechanism_api",
+      "slide_type": "explanation",
+      "bullets": [
+        "create_agent מאחד לולאת מודל וכלים בגרף אחד",
+        "בודק זיכרון שומר מצב בין שיחות לפי thread_id",
+        "response_format ממלא אובייקט מובנה בתוצאה",
+        "Middleware מוסיף התנהגות חוצה־גרף ללא כתיבה מחדש"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את מנגנון רמה 3: create_agent יוצר גרף מוכן עם לולאת מודל וכלים אוטומטית, בודק זיכרון לשמירת מצב, פורמט תגובה מובנה ו־Middleware להתנהגות חוצה־גרף כמו הגבלת קריאות למודל.",
+      "source_ids": [
+        "S3",
+        "S10",
+        "S13"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "רמה 3: קוד סוכן עם create_agent ו־Middleware",
+      "subtitle": "לולאת כלים אוטומטית, זיכרון, פורמט תגובה וחסימת קריאות למודל",
+      "level_or_topic": "level_3_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "code_input",
+      "slide_type": "code_example",
+      "bullets": [
+        "@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש",
+        "create_agent מאחד לולאת מודל וכלים בגרף אחד",
+        "בודק זיכרון שומר מצב בין שיחות לפי thread_id"
+      ],
+      "cards": [],
+      "code_block": {
+        "code": "from langchain.agents import create_agent\nfrom langchain.agents.middleware import wrap_tool_call, ModelCallLimitMiddleware\nfrom langgraph.checkpoint.memory import InMemorySaver\n\n@wrap_tool_call\ndef trace_tool(req, handler):\n    print(f\"Calling tool: {req.name}\")\n    return handler(req)\n\nagent = create_agent(\n    model=llm, tools=[course_lookup],\n    checkpointer=InMemorySaver(),\n    middleware=[trace_tool, ModelCallLimitMiddleware(run_limit=8)],\n    system_prompt=\"You are a Course Assistant.\"\n)\nresult = agent.invoke(\n    {\"messages\": [{\"role\": \"user\", \"content\": \"מה לומדים ב־AI101?\"}]},\n    config={\"configurable\": {\"thread_id\": \"conv-1\"}}\n)",
+        "depends_on": "llm and course_lookup from Level 1",
+        "sample_input": "agent.invoke({\"messages\": [...]}, config={\"configurable\": {\"thread_id\": \"conv-1\"}})",
+        "expected_output": "result['structured_response'] כCourseReport עם שם הקורס ותנאי הקדמה",
+        "output_type": "illustrative_llm",
+        "runnable_local": false,
+        "explanation_points": [
+          "trace_tool הוא middleware שנקרא לפני כל קריאה לכלי",
+          "ModelCallLimitMiddleware מגביל ל־8 קריאות מודל להפעלה",
+          "בודק הזיכרון מאפשר המשך שיחה באותו thread_id"
+        ]
+      },
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג קוד illustrative של רמה 3: create_agent עם לולאת כלים אוטומטית, בודק זיכרון, פורמט תגובה מובנה ו־Middleware. מדגים ש־@wrap_tool_call עוטף פונקציית middleware ולא את כלי החיפוש עצמו.",
+      "source_ids": [
+        "S3",
+        "S10",
+        "S13"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "רמה 3: תפוקות, מגבלות ומקרי שימוש",
+      "subtitle": "מה חוסך הסוכן ומה נותר באחריות המפתח",
+      "level_or_topic": "level_3_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "output_limitation_usecase",
+      "slide_type": "outcome_limitation",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": {
+        "expected_result": "הסוכן מריץ לולאת מודל וכלים אוטומטית ומחזיר structured_response כCourseReport עם שם הקורס ותנאי הקדמה.",
+        "what_is_saved": "כתיבת לולאת מודל וכלים ידנית, חיווט StateGraph ו־ToolNode, ניהול זיכרון בסיסי.",
+        "developer_responsibility": "נכונות הכלים וארגז החול, בהירות הנחיית המערכת, גבולות קריאה ועלות, אימות עובדות ובדיקת כל וו של middleware.",
+        "limitation": "פחות שליטה מלאה בגרפים מרובי־ענפים מותאמים אישית בהשוואה ל־StateGraph גולמי; ווים של middleware לא תמיד נראים בתרשימי מבנה הגרף.",
+        "best_use_case": "עוזרים צ'אט אינטראקטיביים עם זיכרון ופלט מובנה, סוכנים הזקוקים לרישום, הגנת PII, אישור אנושי או הגבלת קריאות למודל."
+      },
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 3, מה חוסך הסוכן ביחס לרמה 2 ומה נותר באחריות המפתח. כולל מגבלות של שליטה בגרף ומקרי שימוש מתאימים כמו צ'אטבוטים עם זיכרון ופלט מובנה.",
+      "source_ids": [
+        "S3",
+        "S10",
+        "S13"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "רמה 4: מסגרת סוכן עם create_deep_agent",
+      "subtitle": "תכנון משימות, קבצים וירטואליים, Skills Progressive Disclosure וסוכני משנה",
+      "level_or_topic": "level_4_deep_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "mechanism_api",
+      "slide_type": "explanation",
+      "bullets": [
+        "כלי תכנון משימות מובנה לפירוק עבודה מורכבת",
+        "FilesystemBackend במצב וירטואלי מול StateBackend ו־StoreBackend",
+        "Skills נטענות Progressive Disclosure דרך SKILL.md",
+        "סוכני משנה עם הקשר מבודד למשימות מיוחדות"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את מנגנון רמה 4: create_deep_agent עוטף לולאת סוכן במסגרת עבודה עם תכנון משימות, קבצים וירטואליים, Skills בטעינה מדורגת וסוכני משנה להאצלת משימות מיוחדות.",
+      "source_ids": [
+        "S4",
+        "S7",
+        "S8",
+        "S13"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "רמה 4: קוד Deep Agent עם קבצים ו־Skills",
+      "subtitle": "קריאת קטלוג וכתיבת מדריך לימוד דרך FilesystemBackend וירטואלי",
+      "level_or_topic": "level_4_deep_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "code_input",
+      "slide_type": "code_example",
+      "bullets": [
+        "משתמש ב־backend יחיד מסוג FilesystemBackend במצב וירטואלי",
+        "מיומנויות נטענות מ־/skills/ בגישה מדורגת",
+        "כותב קובץ מדריך לימוד לדיסק הווירטואלי"
+      ],
+      "cards": [],
+      "code_block": {
+        "code": "from pathlib import Path\nfrom deepagents import create_deep_agent\nfrom deepagents.backends import FilesystemBackend\n\nws = Path('workspace').resolve()\nagent = create_deep_agent(\n    model=llm,\n    tools=[course_lookup],\n    backend=FilesystemBackend(root_dir=str(ws), virtual_mode=True),\n    skills=['/skills/'],\n    system_prompt=\"You are a Course Assistant.\"\n)\nmsg = {\"role\": \"user\", \"content\": \"קרא /catalog.md וכתוב /study_guide.md\"}\nresult = agent.invoke({\"messages\": [msg]})",
+        "depends_on": "llm and course_lookup from Level 1",
+        "sample_input": "agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"קרא /catalog.md\"}]})",
+        "expected_output": "קובץ /study_guide.md נכתב לדיסק הווירטואלי עם תוכן ל־AI101 ו־DB201",
+        "output_type": "illustrative_llm",
+        "runnable_local": false,
+        "explanation_points": [
+          "backend הוא פרמטר יחיד, לא רשימה של backends",
+          "virtual_mode=True מגביל גישה לדיסק הווירטואלי בלבד",
+          "מיומנויות נטענות Progressive Disclosure מ־SKILL.md"
+        ]
+      },
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג קוד illustrative של רמה 4: create_deep_agent עם FilesystemBackend יחיד במצב וירטואלי, מיומנויות מ־/skills/, וקריאה לקרוא קטלוג ולכתוב מדריך לימוד לדיסק הווירטואלי.",
+      "source_ids": [
+        "S4",
+        "S7",
+        "S8",
+        "S13"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "רמה 4: תפוקות, מגבלות ומקרי שימוש",
+      "subtitle": "מה חוסך מסגרת הסוכן ומה נותר באחריות המפתח",
+      "level_or_topic": "level_4_deep_agent",
+      "is_substantive_level_slide": true,
+      "level_role": "output_limitation_usecase",
+      "slide_type": "outcome_limitation",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": {
+        "expected_result": "קובץ /study_guide.md נכתב לדיסק הווירטואלי עם תוכן מובנה עבור AI101 ו־DB201, כולל תנאי קדמה וסיכום.",
+        "what_is_saved": "תכנון משימות מובנה, כלי קבצים, טעינת מיומנויות מדורגת והאצלה לסוכני משנה.",
+        "developer_responsibility": "כלי Python מותאמים אישית חייבים לאכוף בידוד נתיבים בעצמם; אימות פלט ו_boundary אבטחה.",
+        "limitation": "איחור גבוה יותר, עלות טוקנים ואי־דטרמיניזם; מיותר לשאלות מהירות או זרימות דטרמיניסטיות פשוטות.",
+        "best_use_case": "מחקר מרובה שלבים, יצירת דוחות או מדריכי לימוד, זרימות Artefacts עם ספרי הפעלה חוזרים (SKILL.md)."
+      },
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר את התפוקה הצפויה מרמה 4, מה חוסך מסגרת הסוכן ביחס לרמה 3 ומה נותר באחריות המפתח, כולל בידוד נתיבים בכלים מותאמים אישית ומקרי שימוש מתאימים.",
+      "source_ids": [
+        "S4",
+        "S7",
+        "S8",
+        "S13"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "השוואה בין ארבע רמות ההפשטה",
+      "subtitle": "טבלה צד לצד של API, מה נחסך, אחריות מפתח, מגבלה ומתי לבחור",
+      "level_or_topic": "comparison",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "comparison_table",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": {
+        "headers": [
+          "רמה",
+          "API מרכזי",
+          "מה נחסך",
+          "אחריות המפתח",
+          "מתי לבחור"
+        ],
+        "rows": [
+          [
+            "אבני בניין",
+            "ChatOpenAI / @tool",
+            "חיבור אחיד למודל וכלים",
+            "לולאה, מצב ושגיאות",
+            "קריאה בודדת או חילוץ מובנה"
+          ],
+          [
+            "תזמור",
+            "StateGraph / TypedDict",
+            "ניהול מצב ו־ToolNode מוכן",
+            "חיווט צמתים וקצוות",
+            "זרימות מרובות שלבים עם פיצול"
+          ],
+          [
+            "סוכן",
+            "create_agent / Middleware",
+            "לולאת כלים אוטומטית",
+            "נכונות כלים וגבולות עלות",
+            "עוזר צ'אט עם זיכרון ופלט מובנה"
+          ],
+          [
+            "מסגרת סוכן",
+            "create_deep_agent / Skills",
+            "תכנון, קבצים וסוכני משנה",
+            "בידוד נתיבים ואימות פלט",
+            "מחקר מרובה שלבים ויצירת Artefacts"
+          ]
+        ]
+      },
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג טבלת השוואה בין ארבע הרמות: API מרכזי, מה נחסך בכל רמה, אחריות שנשארת למפתח, מגבלות ומתי לבחור בכל רמה. מדגיש שמעבר לרמה גבוהה אינו מבטיח איכות.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S13"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "מדריך בחירה ואנטי־פטרנים",
+      "subtitle": "רמה גבוהה יותר אינה ערובה לאיכות ואינה חובה בכל מערכת",
+      "level_or_topic": "comparison",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "explanation",
+      "bullets": [
+        "בחרו ברמה הנמוכה ביותר שמספיקה למשימה שלכם",
+        "רמה גבוהה יותר מוסיפה עלות, איחור ואי־דטרמיניזם",
+        "אל תעברו לרמה גבוהה רק בגלל שהיא קיימת",
+        "בדקו תמיד פלט של מודל — סכימה אינה אמת עובדתית"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג מדריך מעשי לבחירת רמת הפשטה מתאימה ואנטי־פטרנים נפוצים. מדגיש שרמה גבוהה יותר אינה ערובה לאיכות ואינה חובה בכל מערכת, ושיש תמיד לאמת פלט מודל.",
+      "source_ids": [
+        "S4",
+        "S13"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "איך נבנתה המצגת הזו",
+      "subtitle": "הרחבת slide_kit.py ו־fleet-slide ל־four-levels-he-deck/SKILL.md ולכלי build_deck",
+      "level_or_topic": "process",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "explanation",
+      "bullets": [
+        "slide_kit.py המקורי יוצר מצגת חדשה בכל קריאה ומחליף את הקובץ",
+        "fleet-slide/SKILL.md מוגבל לשקף יחיד בלבד, לא מצגת מלאה",
+        "ההרחבה בונה מצגת אחת מרובת שקפים עם build_deck ושומרת פעם אחת"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר איך המצגת נוצרה על ידי הרחבת קוד ההתחלה של הקורס: slide_kit.py הפך לכלי build_deck שבונה מצגת אחת עם כל השקפים, ו־fleet-slide/SKILL.md הפך ל־four-levels-he-deck/SKILL.md השולט בזרימת העבודה המלאה.",
+      "source_ids": [
+        "S5",
+        "S6",
+        "S11"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "צינור יצירה אוטומטי של המצגת",
+      "subtitle": "ממסמך דרישות ו־SKILL.md דרך בנייה, בדיקות ותיקון עד לשני סבבים",
+      "level_or_topic": "process",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "process_diagram",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": {
+        "direction": "horizontal_flow",
+        "nodes": [
+          {
+            "label": "brief.json + SKILL.md",
+            "api": "קלט",
+            "detail": "מטרות, תרחיש, כללי RTL/LTR"
+          },
+          {
+            "label": "outline.json",
+            "api": "מפרט",
+            "detail": "22 שקפים במבנה JSON מאומת"
+          },
+          {
+            "label": "build_deck",
+            "api": "בנייה",
+            "detail": "יוצר מצגת PPTX אחת עם RTL/LTR"
+          },
+          {
+            "label": "בודק דטרמיניסטי",
+            "api": "בדיקה",
+            "detail": "מאמת קוד, מקורות, הערות מרצה"
+          },
+          {
+            "label": "תיקון עד 2 סבבים",
+            "api": "תיקון",
+            "detail": "תיקון ממוקד ובנייה מחדש"
+          }
+        ],
+        "callout": "כל תיקון עובר דרך מפרט ה־JSON ובנייה מחדש של המצגת, לא תיקון ידני של הקובץ."
+      },
+      "speaker_notes": "השקף מציג את צינור היצירה האוטומטי: ממסמך הדרישות ו־SKILL.md דרך מפרט השקפים, כלי הבנייה build_deck, הבודק הדטרמיניסטי ותיקון של עד שני סבבים. כל תיקון עובר דרך המפרט ובנייה מחדש.",
+      "source_ids": [
+        "S11",
+        "S13"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "בדיקות דטרמיניסטיות וכשלונות מכוונים",
+      "subtitle": "בידוד נתיבים, 3 מקרי כישלון מכוונים, ולמה verdict=True לבדו אינו מספיק",
+      "level_or_topic": "process",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "outcome_limitation",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": {
+        "expected_result": "המצגת נבנית ונפתחת מחדש בהצלחה, כל השקפים עומדים במגבלות התווים והמילים.",
+        "what_is_saved": "בדיקות תחביר Python, בדיקת מקורות, ספירת מילים בהערות מרצה, אימות פתיחת קובץ PPTX.",
+        "developer_responsibility": "כלים מותאמים אישית חייבים לאכוף בידוד נתיבים בעצמם; לא לסמוך על verdict=True של המודל בלבד.",
+        "limitation": "בדיקות דטרמיניסטיות לא תופסות בעיות עריכה בעברית או הצגה ב־PDF.",
+        "best_use_case": "אימות אוטומטי של מצגות שנוצרו על ידי סוכן לפני הגשה סופית."
+      },
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסביר את הבדיקות הדטרמיניסטיות: תחביר Python, מקורות תקינים, ספירת מילים בהערות מרצה, ואימות פתיחת קובץ ה־PPTX. כולל שלושה מקרי כישלון מכוונים ולמה verdict=True של המודל לבדו אינו מספיק.",
+      "source_ids": [
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "מסקנות הנדסיות מרכזיות",
+      "subtitle": "מה שלמדנו מארבע רמות ההפשטה בבניית סוכני AI",
+      "level_or_topic": "closing",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "summary",
+      "bullets": [
+        "בחרו ברמה הנמוכה ביותר שמספיקה למשימה",
+        "רמה גבוהה יותר חוסכת קוד תשתית אך מוסיפה עלות ואיחור",
+        "רמה גבוהה יותר אינה ערובה לאיכות ואינה חובה",
+        "אמתו תמיד פלט של מודל — סכימה אינה אמת עובדתית"
+      ],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": null,
+      "diagram_block": null,
+      "speaker_notes": "השקף מסכם את המסקנות ההנדסיות המרכזיות מארבע רמות ההפשטה: בחירת הרמה המתאימה, פשרה בין חיסכון בקוד לעלות ואיחור, ורמה גבוהה אינה ערובה לאיכות. חשוב תמיד לאמת פלט של מודל.",
+      "source_ids": [
+        "S4",
+        "S13"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "מקורות מאומתים וייחוס",
+      "subtitle": "טבלת מקורות S1-S13 עם קישורים וייחוס MIT",
+      "level_or_topic": "closing",
+      "is_substantive_level_slide": false,
+      "level_role": "other",
+      "slide_type": "sources",
+      "bullets": [],
+      "cards": [],
+      "code_block": null,
+      "outcome_block": null,
+      "table_block": {
+        "headers": [
+          "מזהה",
+          "כותר",
+          "סוג",
+          "קישור"
+        ],
+        "rows": [
+          [
+            "S1",
+            "מעבדה 1",
+            "קורס מעבדה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S2",
+            "מעבדה 2",
+            "קורס מעבדה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S3",
+            "מעבדה 3",
+            "קורס מעבדה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S4",
+            "מעבדה 4",
+            "קורס מעבדה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S5",
+            "slide_kit.py",
+            "קוד הפניה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S6",
+            "fleet-slide/SKILL.md",
+            "קוד הפניה",
+            "github.com/ed-donner/agents"
+          ],
+          [
+            "S7",
+            "Deep Agents Skills",
+            "תיעוד רשמי",
+            "docs.langchain.com"
+          ],
+          [
+            "S8",
+            "Deep Agents Backends",
+            "תיעוד רשמי",
+            "docs.langchain.com"
+          ],
+          [
+            "S9",
+            "LangGraph Graph API",
+            "תיעוד רשמי",
+            "docs.langchain.com"
+          ],
+          [
+            "S10",
+            "LangChain Agents",
+            "תיעוד רשמי",
+            "docs.langchain.com"
+          ],
+          [
+            "S11",
+            "python-pptx",
+            "תיעוד ספרייה",
+            "python-pptx.readthedocs.io"
+          ],
+          [
+            "S12",
+            "Git git-tag",
+            "תיעוד רשמי",
+            "git-scm.com"
+          ],
+          [
+            "S13",
+            "הרצאה 5 ד\"ר אברהםי",
+            "הרצאת קורס",
+            "github.com/ed-donner/agents"
+          ]
+        ]
+      },
+      "diagram_block": null,
+      "speaker_notes": "השקף מציג את טבלת המקורות המאומתים S1 עד S13 עם קישורים וייחוס MIT למאגר ed-donner/agents במחויט f940128b והרצאה 5 של ד\"ר פול אברהםי מתאריך 28 בדצמבר 2026.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    }
+  ]
+}

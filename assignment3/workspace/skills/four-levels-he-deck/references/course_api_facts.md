@@ -100,3 +100,32 @@ COURSE_DATA = {
 - **Assignment 3 Structural Extension:**
   - Replace single-slide `build_slide` with a validated multi-slide `build_deck(spec_path, output_name)` tool that builds ONE `Presentation`, adds all slides across 8 Hebrew-RTL/Python-LTR templates, saves once to a versioned file, snapshots its spec, enforces path containment, and reopens the `.pptx` to verify integrity.
   - Replace `fleet-slide/SKILL.md` with `four-levels-he-deck/SKILL.md` governing the full 20–24 slide workflow, RTL/LTR layout rules, source citations, speaker notes, and bounded repair (≤ 2 rounds).
+
+---
+
+## Compact Code Formatting Reference (`<= 18 lines`, `<= 82 chars/line`)
+
+Keep every slide's Python snippet concise (10–18 lines, max ~80 characters per line) so indentation renders cleanly in `Consolas 10pt` without wrapping or vertical clipping:
+
+- **Level 2 local `StateGraph` (`S08`, `runnable_local=True`) compact style (16 lines):**
+  ```python
+  from typing_extensions import TypedDict
+  from langgraph.graph import StateGraph, START, END
+  COURSE_DATA = {"AI101": {"name": "AI Engineering", "prerequisite": "Python"}}
+  class LookupState(TypedDict):
+      code: str
+      facts: dict
+      answer: str
+  def lookup(s: LookupState) -> dict:
+      return {"facts": COURSE_DATA.get(s["code"], {})}
+  def ok(s: LookupState) -> dict:
+      return {"answer": f"{s['facts']['name']}: {s['facts']['prerequisite']}"}
+  g = StateGraph(LookupState)
+  g.add_node("lookup", lookup); g.add_node("ok", ok)
+  g.add_node("miss", lambda s: {"answer": "Unknown course"})
+  g.add_edge(START, "lookup"); g.add_edge("ok", END); g.add_edge("miss", END)
+  g.add_conditional_edges("lookup", lambda s: "ok" if s["facts"] else "miss")
+  print(g.compile().invoke({"code": "AI101", "facts": {}, "answer": ""})["answer"])
+  ```
+- **Level 3 (`S11`) API rule:** `@wrap_tool_call` decorates a middleware wrapper `def trace_tool(req, handler):` (NEVER `course_lookup`), passed inside `middleware=[trace_tool, ModelCallLimitMiddleware(run_limit=8)]`.
+- **Level 4 (`S14`) API rule:** `create_deep_agent` takes singular `backend=FilesystemBackend(root_dir=str(ws), virtual_mode=True)` (NEVER `backends=[...]` and NEVER `root_dir="/"`).

@@ -62,11 +62,11 @@ class RunLimits:
     """Explicit bounded-execution limits for agent runs and automatic repairs."""
 
     max_repair_rounds: int = 2
-    max_model_calls_per_round: int = 12
-    max_total_model_calls: int = 30
-    max_wall_clock_seconds: int = 360
-    llm_timeout_seconds: int = 90
-    llm_max_retries: int = 2
+    max_model_calls_per_round: int = 25
+    max_total_model_calls: int = 50
+    max_wall_clock_seconds: int = 900
+    llm_timeout_seconds: int = 75
+    llm_max_retries: int = 1
     llm_min_call_interval_sec: float = 2.0
 
 
@@ -113,11 +113,11 @@ def get_run_limits() -> RunLimits:
     clamped_repairs = max(0, min(raw_repairs, 2))
     return RunLimits(
         max_repair_rounds=clamped_repairs,
-        max_model_calls_per_round=int(os.getenv("MAX_MODEL_CALLS_PER_ROUND", "12")),
-        max_total_model_calls=int(os.getenv("MAX_TOTAL_MODEL_CALLS", "30")),
-        max_wall_clock_seconds=int(os.getenv("MAX_WALL_CLOCK_SECONDS", "360")),
-        llm_timeout_seconds=int(os.getenv("LLM_TIMEOUT_SECONDS", "90")),
-        llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "2")),
+        max_model_calls_per_round=int(os.getenv("MAX_MODEL_CALLS_PER_ROUND", "25")),
+        max_total_model_calls=int(os.getenv("MAX_TOTAL_MODEL_CALLS", "50")),
+        max_wall_clock_seconds=int(os.getenv("MAX_WALL_CLOCK_SECONDS", "900")),
+        llm_timeout_seconds=int(os.getenv("LLM_TIMEOUT_SECONDS", "75")),
+        llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "1")),
         llm_min_call_interval_sec=float(os.getenv("LLM_MIN_CALL_INTERVAL_SEC", "2.0")),
     )
 
@@ -190,6 +190,10 @@ def get_chat_model(
             "HTTP-Referer": "https://github.com/RamatiDror",
             "X-Title": "Agents Architecture Assignment 3",
         }
+        chosen_model = model_override or cfg.model
+        if "nemotron" in chosen_model.lower():
+            # Cap reasoning token budget so internal thinking cannot starve tool-call output
+            kwargs["extra_body"] = {"reasoning": {"max_tokens": 300}}
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
     return ChatOpenAI(**kwargs)

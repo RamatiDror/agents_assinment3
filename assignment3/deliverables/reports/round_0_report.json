@@ -1,0 +1,129 @@
+{
+  "round": 0,
+  "round_type": "initial_generation",
+  "outline_diff_from_previous": {
+    "compared": false,
+    "note": "Initial round or unreadable JSON; no previous valid outline to diff."
+  },
+  "validation": {
+    "passed": false,
+    "spec_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outlines\\outline_v0.json",
+    "pptx_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v0.pptx",
+    "slide_count": 14,
+    "error_count": 11,
+    "warning_count": 0,
+    "category_summary": {
+      "coverage": {
+        "errors": 10,
+        "warnings": 0
+      },
+      "completeness": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "file_integrity": {
+        "errors": 1,
+        "warnings": 0
+      },
+      "layout_rtl": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "skill_evidence": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "issues": [
+      {
+        "category": "coverage",
+        "code": "SLIDE_COUNT_OUT_OF_RANGE",
+        "severity": "error",
+        "message": "Deck has 14 slides; required range is 20-24.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_REQUIRED_LEVEL",
+        "severity": "error",
+        "message": "Required abstraction level 'level_1_building_blocks' has 0 substantive content slides.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_LEVEL_ROLES",
+        "severity": "error",
+        "message": "Level 'level_1_building_blocks' is missing required slide role(s): ['mechanism_api', 'code_input', 'output_limitation_usecase'].",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "INSUFFICIENT_LEVEL_SLIDES",
+        "severity": "error",
+        "message": "Level 'level_2_orchestration' has 2 substantive slide(s); at least 3 are required.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_LEVEL_ROLES",
+        "severity": "error",
+        "message": "Level 'level_2_orchestration' is missing required slide role(s): ['mechanism_api'].",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_REQUIRED_SLIDE_TYPE",
+        "severity": "error",
+        "message": "Missing cover slide.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_REQUIRED_SLIDE_TYPE",
+        "severity": "error",
+        "message": "Missing architecture diagram slide.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_REQUIRED_SLIDE_TYPE",
+        "severity": "error",
+        "message": "Missing sources slide.",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "MISSING_OBJECTIVES_SLIDE",
+        "severity": "error",
+        "message": "Missing learning objectives / scenario explanation slide (level_or_topic='intro', slide_type='explanation').",
+        "slide_id": null
+      },
+      {
+        "category": "coverage",
+        "code": "INCONSISTENT_SCENARIO",
+        "severity": "error",
+        "message": "Shared Course Assistant scenario (AI101/DB201/course_lookup/study_guide) missing in levels: ['level_1_building_blocks'].",
+        "slide_id": null
+      },
+      {
+        "category": "file_integrity",
+        "code": "PPTX_NOT_FOUND",
+        "severity": "error",
+        "message": "Expected PPTX file does not exist: C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\workspace\\outputs\\four_levels_v0.pptx",
+        "slide_id": null
+      }
+    ],
+    "local_code_runs": [
+      {
+        "slide_id": "S08",
+        "passed": true,
+        "returncode": 0,
+        "stdout": "AI Engineering: Python",
+        "stderr": "",
+        "expected_output": "AI Engineering: Python"
+      }
+    ],
+    "deterministic_authority_note": "Authoritative deterministic check report. Model feedback (verdict=True) alone does not prove valid PPTX structure, code syntax, or Hebrew RTL rendering."
+  },
+  "agent_final_message_preview": "Model call limits exceeded: run limit (5/5)"
+}

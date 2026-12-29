@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "spec_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\deliverables\\final_outline.json",
+  "pptx_path": "C:\\Users\\Dror\\Documents\\תואר\\שנה ג'\\סמסטר א\\Agents architecture\\מטלה 3\\assignment3\\deliverables\\four_levels_presentation.pptx",
+  "slide_count": 22,
+  "error_count": 0,
+  "warning_count": 0,
+  "category_summary": {
+    "coverage": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "completeness": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "file_integrity": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "layout_rtl": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "skill_evidence": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "issues": [],
+  "local_code_runs": [
+    {
+      "slide_id": "S05",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "{'name': 'AI Engineering', 'prerequisite': 'Python'}\n{'error': 'Unknown course'}",
+      "stderr": "",
+      "expected_output": "{'name': 'AI Engineering', 'prerequisite': 'Python'}"
+    },
+    {
+      "slide_id": "S08",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "AI Engineering: Python",
+      "stderr": "",
+      "expected_output": "AI Engineering: Python"
+    }
+  ],
+  "deterministic_authority_note": "Authoritative deterministic check report. Model feedback (verdict=True) alone does not prove valid PPTX structure, code syntax, or Hebrew RTL rendering."
+}

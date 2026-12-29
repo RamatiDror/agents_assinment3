@@ -34,7 +34,12 @@ Follow these four steps in strict order:
 3. Read `/skills/four-levels-he-deck/references/course_api_facts.md` and `/skills/four-levels-he-deck/references/slide_schema_contract.md` before writing any outline JSON.
 
 ### Step 2: Author and Self-Check `/outlines/outline_v{N}.json`
-Generate a complete, valid JSON file at `/outlines/outline_v0.json` (or `outline_v1.json` / `outline_v2.json` during repair rounds) adhering to every rule below:
+Generate a complete, valid JSON file at `/outlines/outline_v0.json` (or `outline_v1.json` / `outline_v2.json` during repair rounds).
+To avoid truncation and verify every slide immediately, author the outline **incrementally in small batches of 3-4 slides**:
+1. Call `init_outline(spec_path="/outlines/outline_v0.json", deck_title=..., deck_subtitle=..., scenario_name=...)`.
+2. Call `upsert_slides(spec_path="/outlines/outline_v0.json", slides=[...])` in 6-7 sequential batches (`S01-S03`, `S04-S06`, `S07-S09`, `S10-S12`, `S13-S15`, `S16-S18`, `S19-S22`), fixing any immediate schema or speaker-note word-count warnings before moving on.
+
+Adhere strictly to every rule below:
 
 - **Slide count and IDs:** Produce **22 slides** (strictly within `20-24`) with unique IDs `S01` through `S22`.
 - **Mandatory four-level coverage:** Dedicate **at least 3 substantive content slides** (`is_substantive_level_slide: true`) to each of the four abstraction levels (section divider slides do NOT count):
@@ -60,7 +65,7 @@ Call the custom `build_deck` tool using this strict contract:
 After initial generation (`v0`), the deterministic host validator evaluates coverage, completeness, AST/local code execution, PPTX reopen parity, bounds, non-overlap, and RTL/LTR XML properties:
 
 - **Maximum repair rounds:** At most **2 automatic repair rounds** (`v1` and `v2`) after `v0`.
-- **Targeted edits:** When given a deterministic failure report, fix every failing slide or field in a new versioned file (`/outlines/outline_v{round}.json`) and rebuild with `build_deck(..., output_name="four_levels_v{round}.pptx")`.
+- **Targeted edits:** When given a deterministic failure report, copy the previous outline using `copy_outline("/outlines/outline_v{N}.json", "/outlines/outline_v{N+1}.json")`, fix ONLY the failing slides via `upsert_slides`, and rebuild with `build_deck(..., output_name="four_levels_v{N+1}.pptx")`.
 - **No manual PPTX patching:** Content or layout fixes must always flow through the outline JSON, this `SKILL.md`, or `slide_kit_rtl.py`, followed by a full deterministic rebuild.
 - **Honest termination:** Model feedback (`verdict=True`) does NOT prove file integrity or correct Hebrew rendering. If deterministic failures remain when the repair or call budget is exhausted, report an explicit failure status listing every unresolved defect.
 
