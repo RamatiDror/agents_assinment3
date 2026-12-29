@@ -1,7 +1,7 @@
 # Deterministic Validation Report — PASSED
 
-- **Spec:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\deliverables\final_outline.json`
-- **PPTX:** `C:\Users\Dror\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\deliverables\four_levels_presentation.pptx`
+- **Spec:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\deliverables\final_outline.json`
+- **PPTX:** `<USER_HOME>\Documents\תואר\שנה ג'\סמסטר א\Agents architecture\מטלה 3\assignment3\deliverables\four_levels_presentation.pptx`
 - **Slides:** `22`
 - **Errors:** `0` | **Warnings:** `0`
 

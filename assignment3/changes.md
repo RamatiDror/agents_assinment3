@@ -1,0 +1,41 @@
+# Engineering Changes & Iteration Log
+
+All code, skill instructions, builder templates, and validation gates in this project were iterated systematically through versioned specs and code — **zero manual edits were made inside PowerPoint** to the generated `.pptx` file.
+
+## 1. Architecture & Multi-Slide Expansion (Baseline → Phase D)
+
+- **Multi-slide builder (`src/slide_kit_rtl.py`):** Expanded the single-slide starter pattern from `ed-donner/agents@f940128b` (`4_langchain_langgraph/slide_kit.py`, which creates a fresh `Presentation()` and overwrites the file on each call) into a 9-template Hebrew RTL / Python LTR presentation builder (`add_slide` + `build_presentation`) that builds ONE `Presentation`, writes speaker notes, saves once, and reopens the saved `.pptx` to verify slide count, titles, and notes.
+- **Independent path confinement (`src/security.py`, `src/tools.py`):** Added strict path validation inside custom Python tools (`build_deck`, `init_outline`, `upsert_slides`, `copy_outline`), rejecting `..` traversal, absolute paths, drive letters, symlink escapes, and non-`.pptx` output filenames independently of Deep Agents' `FilesystemBackend(virtual_mode=True)`.
+- **Skill upgrade (`workspace/skills/four-levels-he-deck/SKILL.md`):** Replaced the single-slide starter skill (`fleet-slide/SKILL.md`) with a complete multi-slide Hebrew educational deck skill defining progressive disclosure references (`references/course_api_facts.md`, `references/slide_schema_contract.md`, `references/deck_spec.schema.json`), `build_deck` calling contract, RTL/LTR typography rules, and bounded `<= 2` repair limits.
+
+## 2. Deterministic Acceptance Gate & Deliberate Failure Hardening (Phase E)
+
+- **Container overlap matcher refinement (`src/validator.py`):** Tightened `_is_primary_container_shape` from a loose prefix/substring check to exact regex matching (`content_(card|layer|step)_\d+_bg`) after an initial false positive flagged nested child API pills (`content_layer_0_api_bg`) as overlapping their parent layer container (`content_layer_0_bg`).
+- **Speaker-notes classification refinement (`src/validator.py`):** Refined `SPEAKER_NOTES_URL_ONLY_OR_EMPTY` vs. `SPEAKER_NOTES_WORD_COUNT` so short prose notes (e.g., 3 Hebrew words) are reported as insufficient word count while empty or bare-URL notes are flagged as URL-only/empty.
+- **Deliberate failure suite (`scripts/run_failure_demos.py`):** Verified all 3 required deliberate failure cases (missing Level 2, invalid Python syntax + missing `source_ids` + short speaker notes, and bare-URL speaker notes + out-of-range slide count) are deterministically rejected before remediation and pass cleanly once fixed in spec + rebuilt.
+
+## 3. Deep Agent Orchestration, Quota Discipline & Trace Sanitization (Phase F)
+
+- **Reasoning token budget & incremental outline tools (`src/config.py`, `src/tools.py`, `src/orchestrator.py`):**
+  - During initial end-to-end tests with `nvidia/nemotron-3.5-super-vl:free` via OpenRouter, asking the model to emit a monolithic 22-slide JSON payload in a single `write_file` call consumed >8,000 hidden reasoning tokens and timed out without emitting tool calls.
+  - **Fix:** Configured `extra_body={"reasoning": {"max_tokens": 300}}` in `src/config.py`, introduced sandboxed incremental outline tools (`init_outline`, `upsert_slides` with partial-batch saving and JSON-string tolerance, `copy_outline`) in `src/tools.py`, and orchestrated balanced section stages in `src/orchestrator.py` (producing `outline_v0.json` → `outline_v1.json` → `outline_v2.json` and calling `build_deck` live within `<= 2` bounded repair rounds).
+- **Code panel line-width & line-count alignment (`src/validator.py`, `src/tools.py`):** Calibrated validator limits (`<= 20` lines, `<= 86` target / `<= 100` max chars per line) to match the exact measured visual capacity of the `7.13" x 3.82"` `Consolas 10pt` dark code panel.
+- **Windows path scrubbing in traces (`src/trace_logger.py`):** Expanded `sanitize_text` to scrub raw, forward-slash, single-backslash-escaped, and double-backslash-escaped home directory paths (`C:\\Users\\...` → `<USER_HOME>`) in addition to API keys and authorization headers, ensuring zero local username or credential leaks in committed JSON/Markdown reports.
+- **Notebook API quota guards (`assignment_03.ipynb`):** Added explicit `RUN_LIVE_LLM = False` / `RUN_LIVE_GENERATION = False` opt-in guards around live OpenRouter calls so automated notebook execution (`nbconvert --execute`) verifies all saved artifacts deterministically using 0 API calls.
+
+## 4. PDF Export & 22-Slide Visual Review Fixes (Phase G)
+
+After exporting `deliverables/four_levels_presentation.pptx` to `deliverables/four_levels_presentation.pdf` via Microsoft PowerPoint COM (`SaveAs ppSaveAsPDF = 32`) and rendering all 22 slides to PNGs via `pymupdf`, a full slide-by-slide visual inspection identified four rendering defects. All four were fixed strictly in code (`src/slide_kit_rtl.py`), followed by a zero-LLM rebuild, 5-category deterministic re-validation (`0 errors`, `0 warnings`), PDF re-export, and full visual re-verification of all 22 slides:
+
+1. **Mixed Hebrew/English Bidi spacing collisions, colon/digit shifts, and displaced bullets (Slides S01, S03–S22):**
+   - *Symptom observed in initial renders:* Setting only `run.font.name = "Segoe UI"` emitted `<a:latin typeface="Segoe UI"/>` without `<a:cs typeface="Segoe UI"/>` or language tags. PowerPoint's shaper attached trailing spaces of English/numeric spans to their right edge (e.g., `ChatOpenAIשולח`, `רמה  :1אבני בניין`) and flipped bullet markers (`•`) to the left of leading English identifiers on `S11` and `S14`.
+   - *Root-cause fix (`src/slide_kit_rtl.py`):* Added `_add_bidi_runs` and `_style_run_bidi` to split mixed RTL text into distinct `he-IL` and `en-US` runs while applying both `<a:latin typeface="Segoe UI"/>` and `<a:cs typeface="Segoe UI"/>` across all RTL text boxes, header badge pills, and table cells. Also grouped multi-word English technical spans (`Deep Agents`, `AI Engineering: Python`, `[S3, S10, S13]`, `(AI101 / DB201)`) into single `en-US` runs so parentheses, brackets, and multi-word terms read cleanly left-to-right without reversing alphanumeric tokens.
+2. **Code header bar clipping (Slides S05, S08):**
+   - *Symptom observed in initial renders:* The `0.40"` dark code header bar wrapped `PYTHON (LTR) | Depends on: COURSE_DATA catalog defined above; no LLM required for local check` onto two lines and clipped the final word `"check"`.
+   - *Root-cause fix (`src/slide_kit_rtl.py`):* Shortened the prefix to `"PYTHON | "` (fitting cleanly on one line with `>0.8"` spare margin), centered text vertically, and added dynamic header height expansion (`0.56"` when `len(header_text) > 82`) that shifts `code_body_y` down automatically to prevent clipping on any future spec.
+3. **Hebrew prose rendered LTR inside `expected_output` and `process_diagram` step tags (Slides S11, S14, S19):**
+   - *Symptom observed in initial renders:* Illustrative Hebrew expected outputs on `S11` and `S14` and Hebrew step labels (`קלט`, `מפרט`, `בנייה`, `בדיקה`, `תיקון`) on `S19` were rendered left-aligned in `Consolas`.
+   - *Root-cause fix (`src/slide_kit_rtl.py`):* Detected Hebrew characters via `HEBREW_CHAR_RE` and rendered Hebrew outputs (`content_expected_output`, `12.0pt`) and Hebrew step labels (`content_step_{idx}_api`, `11.5pt`) as right-aligned RTL `Segoe UI`, while preserving LTR monospace `Consolas` for pure-ASCII Python outputs (`S05`, `S08`) and ASCII API tags.
+4. **Cover slide footer layout and bare-domain table cells (Slides S01, S22):**
+   - *Symptom observed in initial renders:* Combining scenario, source IDs, and `1 / 22` inside one RTL run on `S01` caused visual reordering around colons and pipes; bare domains on `S22` (`github.com/ed-donner/agents`) lacked `https://` so they rendered RTL.
+   - *Root-cause fix (`src/slide_kit_rtl.py`):* Split the `S01` cover footer into a left-aligned `footer_page_num` (`1 / 22`) and right-aligned RTL `footer_cover_meta` matching slides `S02`–`S22`, and matched bare domain URLs via `DOMAIN_OR_URL_RE` so all source links on `S22` render left-aligned in `Consolas`.

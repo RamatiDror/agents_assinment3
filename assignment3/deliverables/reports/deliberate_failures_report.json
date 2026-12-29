@@ -119,6 +119,54 @@
           "code": "FONT_BELOW_MINIMUM",
           "slide_id": "S04",
           "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
+        },
+        {
+          "category": "layout_rtl",
+          "code": "FONT_BELOW_MINIMUM",
+          "slide_id": "S04",
+          "message": "Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt."
         }
       ],
       "how_handled": "Deterministic layout_rtl validator identified exact slide S04 and flagged bounds, RTL, alignment, and minimum font violations. Rebuilding cleanly from spec resolved all errors.",

@@ -20,6 +20,7 @@ All code and comments are in English.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,17 @@ AMBER_ACCENT = RGBColor(0xD9, 0x77, 0x06)
 
 HEBREW_FONT = "Segoe UI"
 CODE_FONT = "Consolas"
+
+HEBREW_CHAR_RE = re.compile(r"[\u0590-\u05FF]")
+# Split mixed Hebrew RTL strings into Hebrew (he-IL) and Latin/ASCII (en-US) OpenXML runs so
+# PowerPoint shapes both scripts with Segoe UI (<a:latin> + <a:cs>) without word-boundary spacing
+# collisions, reversed alphanumeric tokens, or bullets jumping past leading English identifiers.
+_LTR_ATOM = r"(?:[@/]?[A-Za-z0-9_]+(?:['\"\[\]()@./:_=+-]+[A-Za-z0-9_]+)*[\]\)'\"]*)"
+_LTR_BRACKETED = r"(?:\([A-Za-z0-9_@./:, +\-=]+\)|\[[A-Za-z0-9_@./:, +\-=]+\])"
+LTR_SPAN_RE = re.compile(
+    rf"({_LTR_BRACKETED}|{_LTR_ATOM}(?:(?:\s+|(?:\s*[/,:+=]\s*)){_LTR_ATOM})*)"
+)
+DOMAIN_OR_URL_RE = re.compile(r"^(?:https?://|[A-Za-z0-9.-]+\.[a-z]{2,}(?:/\S*)?)$")
 
 # Display labels shown in Hebrew slide headers (presentation language is Hebrew)
 LEVEL_BADGE_LABELS: dict[str, tuple[str, RGBColor]] = {
@@ -151,6 +163,53 @@ def _add_rect(
     return shape
 
 
+def _style_run_bidi(
+    run,
+    font_name: str,
+    size: float,
+    color: RGBColor,
+    bold: bool,
+    lang: str,
+) -> None:
+    """Apply both Latin and Complex Script (Hebrew) font declarations and language tag on a run."""
+    run.font.name = font_name
+    run.font.size = Pt(size)
+    run.font.color.rgb = color
+    run.font.bold = bold
+    rPr = run._r.get_or_add_rPr()
+    rPr.set("lang", lang)
+    # Remove any existing <a:cs> before setting typeface so Complex Script shaping uses Segoe UI
+    for existing_cs in rPr.findall("{http://schemas.openxmlformats.org/drawingml/2006/main}cs"):
+        rPr.remove(existing_cs)
+    cs = OxmlElement("a:cs")
+    cs.set("typeface", font_name)
+    rPr.append(cs)
+
+
+def _add_bidi_runs(
+    para,
+    text: str,
+    size: float,
+    color: RGBColor,
+    bold: bool = False,
+    font_name: str = HEBREW_FONT,
+) -> None:
+    """Populate an RTL paragraph with language-tagged Hebrew (he-IL) and Latin/ASCII (en-US) runs."""
+    if not text:
+        run = para.add_run()
+        run.text = ""
+        _style_run_bidi(run, font_name, size, color, bold, "he-IL")
+        return
+
+    for part in LTR_SPAN_RE.split(text):
+        if not part:
+            continue
+        run = para.add_run()
+        run.text = part
+        lang = "en-US" if LTR_SPAN_RE.fullmatch(part) else "he-IL"
+        _style_run_bidi(run, font_name, size, color, bold, lang)
+
+
 def _add_rtl_textbox(
     slide,
     name: str,
@@ -185,12 +244,8 @@ def _add_rtl_textbox(
         para.line_spacing = line_spacing
         if idx < len(safe_lines) - 1:
             para.space_after = Pt(space_after_pt)
-        run = para.add_run()
-        run.text = f"{bullet_prefix}{line}" if bullet_prefix else line
-        run.font.name = HEBREW_FONT
-        run.font.size = Pt(size)
-        run.font.color.rgb = color
-        run.font.bold = bold
+        full_text = f"{bullet_prefix}{line}" if bullet_prefix else line
+        _add_bidi_runs(para, full_text, size=size, color=color, bold=bold)
     return box
 
 
@@ -205,12 +260,13 @@ def _add_ltr_code_textbox(
     size: float = 10.5,
     color: RGBColor = CODE_TEXT,
     bold: bool = False,
+    vertical_anchor: MSO_ANCHOR = MSO_ANCHOR.TOP,
 ):
     box = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     box.name = name
     tf = box.text_frame
     tf.word_wrap = True
-    tf.vertical_anchor = MSO_ANCHOR.TOP
+    tf.vertical_anchor = vertical_anchor
     tf.margin_left = Inches(0.10)
     tf.margin_right = Inches(0.10)
     tf.margin_top = Inches(0.06)
@@ -253,12 +309,7 @@ def _render_standard_chrome(slide, spec: SlideSpec, index: int, total: int, scen
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     para = tf.paragraphs[0]
     set_paragraph_rtl(para, align="ctr")
-    run = para.add_run()
-    run.text = badge_text
-    run.font.name = HEBREW_FONT
-    run.font.size = Pt(10.5)
-    run.font.bold = True
-    run.font.color.rgb = WHITE
+    _add_bidi_runs(para, badge_text, size=10.5, color=WHITE, bold=True)
 
     # Slide ID badge on the left edge of header
     _add_rtl_textbox(
@@ -422,19 +473,34 @@ def _render_cover_slide(slide, spec: SlideSpec, deck: DeckSpec, index: int, tota
         vertical_anchor=MSO_ANCHOR.MIDDLE,
     )
 
-    # Cover footer
+    # Cover footer (split left page number + right RTL scenario/sources matching slides 2..N)
     sources_str = ", ".join(spec.source_ids)
     _add_rtl_textbox(
         slide,
         "footer_cover_meta",
-        MARGIN_X_IN,
+        2.95,
         6.88,
-        12.1,
+        9.60,
         0.38,
-        [f"תרחיש מלווה: {deck.scenario_name}  |  מקורות: [{sources_str}]  |  {index} / {total}"],
+        [f"תרחיש מלווה: {deck.scenario_name}  |  מקורות: [{sources_str}]"],
         size=10.0,
         color=MIST,
         align="r",
+        vertical_anchor=MSO_ANCHOR.MIDDLE,
+    )
+    _add_rtl_textbox(
+        slide,
+        "footer_page_num",
+        MARGIN_X_IN,
+        6.88,
+        2.3,
+        0.38,
+        [f"{index} / {total}"],
+        size=10.0,
+        color=MIST,
+        bold=True,
+        align="l",
+        vertical_anchor=MSO_ANCHOR.MIDDLE,
     )
 
 
@@ -779,24 +845,27 @@ def _render_code_example_slide(slide, spec: SlideSpec) -> None:
     input_h = 0.86
     code_panel_h = avail_h - input_h - 0.16
 
-    # Code panel header bar
-    _add_rect(slide, "code_header_bg", left_x, top_y, left_w, 0.40, CODE_HEADER_BG)
+    # Code panel header bar (concise prefix + dynamic height so long dependencies never clip)
+    header_text = f"PYTHON | {cb.depends_on}"
+    header_h = 0.56 if len(header_text) > 82 else 0.40
+    _add_rect(slide, "code_header_bg", left_x, top_y, left_w, header_h, CODE_HEADER_BG)
     _add_ltr_code_textbox(
         slide,
         "code_header_label",
         left_x + 0.08,
-        top_y + 0.03,
+        top_y + 0.02,
         left_w - 0.16,
-        0.34,
-        f"PYTHON (LTR)  |  Depends on: {cb.depends_on}",
+        header_h - 0.04,
+        header_text,
         size=10.0,
         color=TEAL_BRIGHT,
         bold=True,
+        vertical_anchor=MSO_ANCHOR.MIDDLE,
     )
 
     # Dark code body box
-    code_body_y = top_y + 0.40
-    code_body_h = code_panel_h - 0.40
+    code_body_y = top_y + header_h
+    code_body_h = code_panel_h - header_h
     _add_rect(slide, "code_body_bg", left_x, code_body_y, left_w, code_body_h, DEEP_NAVY, border_color=CODE_HEADER_BG, border_pt=1.0)
 
     line_count = len(cb.code.splitlines())
@@ -863,17 +932,32 @@ def _render_code_example_slide(slide, spec: SlideSpec) -> None:
         bold=True,
         align="r",
     )
-    _add_ltr_code_textbox(
-        slide,
-        "code_expected_output",
-        right_x + 0.10,
-        top_y + 0.48,
-        right_w - 0.20,
-        out_h - 0.56,
-        cb.expected_output,
-        size=10.5,
-        color=TEXT_DARK,
-    )
+    if HEBREW_CHAR_RE.search(cb.expected_output):
+        _add_rtl_textbox(
+            slide,
+            "content_expected_output",
+            right_x + 0.14,
+            top_y + 0.50,
+            right_w - 0.28,
+            out_h - 0.58,
+            [cb.expected_output],
+            size=12.0,
+            color=TEXT_DARK,
+            align="r",
+            line_spacing=1.22,
+        )
+    else:
+        _add_ltr_code_textbox(
+            slide,
+            "code_expected_output",
+            right_x + 0.10,
+            top_y + 0.48,
+            right_w - 0.20,
+            out_h - 0.56,
+            cb.expected_output,
+            size=10.5,
+            color=TEXT_DARK,
+        )
 
     # Explanation bullets card (Hebrew RTL)
     exp_y = top_y + out_h + 0.18
@@ -1023,12 +1107,7 @@ def _render_table_slide(slide, spec: SlideSpec, is_sources: bool = False) -> Non
         _set_cell_margins(cell, left=0.07, right=0.07, top=0.04, bottom=0.04)
         para = cell.text_frame.paragraphs[0]
         set_paragraph_rtl(para, align="r")
-        run = para.add_run()
-        run.text = header_text
-        run.font.name = HEBREW_FONT
-        run.font.size = Pt(header_size)
-        run.font.bold = True
-        run.font.color.rgb = WHITE
+        _add_bidi_runs(para, header_text, size=header_size, color=WHITE, bold=True)
 
     # Data rows
     for row_idx, row_vals in enumerate(tb.rows, start=1):
@@ -1039,17 +1118,24 @@ def _render_table_slide(slide, spec: SlideSpec, is_sources: bool = False) -> Non
             cell.fill.fore_color.rgb = bg
             _set_cell_margins(cell, left=0.07, right=0.07, top=0.03, bottom=0.03)
             para = cell.text_frame.paragraphs[0]
-            is_url_or_id = val.startswith(("http://", "https://"))
-            if is_url_or_id:
+            is_url_or_domain = bool(DOMAIN_OR_URL_RE.match(val.strip()))
+            if is_url_or_domain:
                 set_paragraph_ltr(para, align="l")
+                run = para.add_run()
+                run.text = val
+                run.font.name = CODE_FONT
+                run.font.size = Pt(max(9.5, body_size - 0.5))
+                run.font.bold = col_idx == 0
+                run.font.color.rgb = NAVY if col_idx == 0 else TEXT_DARK
             else:
                 set_paragraph_rtl(para, align="r")
-            run = para.add_run()
-            run.text = val
-            run.font.name = CODE_FONT if is_url_or_id else HEBREW_FONT
-            run.font.size = Pt(body_size - 0.5 if is_url_or_id else body_size)
-            run.font.bold = col_idx == 0
-            run.font.color.rgb = NAVY if col_idx == 0 else TEXT_DARK
+                _add_bidi_runs(
+                    para,
+                    val,
+                    size=body_size,
+                    color=NAVY if col_idx == 0 else TEXT_DARK,
+                    bold=(col_idx == 0),
+                )
 
     if bottom_note:
         ny = top_y + table_h + 0.14
@@ -1121,18 +1207,34 @@ def _render_process_diagram_slide(slide, spec: SlideSpec) -> None:
             line_spacing=1.1,
         )
         if node.api:
-            _add_ltr_code_textbox(
-                slide,
-                f"code_step_{idx}_api",
-                x + 0.08,
-                top_y + 1.24,
-                node_w - 0.16,
-                0.42,
-                node.api,
-                size=10.0,
-                color=accent,
-                bold=True,
-            )
+            if HEBREW_CHAR_RE.search(node.api):
+                _add_rtl_textbox(
+                    slide,
+                    f"content_step_{idx}_api",
+                    x + 0.10,
+                    top_y + 1.24,
+                    node_w - 0.20,
+                    0.40,
+                    [node.api],
+                    size=11.5,
+                    color=accent,
+                    bold=True,
+                    align="r",
+                    vertical_anchor=MSO_ANCHOR.MIDDLE,
+                )
+            else:
+                _add_ltr_code_textbox(
+                    slide,
+                    f"code_step_{idx}_api",
+                    x + 0.08,
+                    top_y + 1.24,
+                    node_w - 0.16,
+                    0.42,
+                    node.api,
+                    size=10.0,
+                    color=accent,
+                    bold=True,
+                )
             detail_top = top_y + 1.70
         else:
             detail_top = top_y + 1.26

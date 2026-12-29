@@ -2,6 +2,7 @@
 
 __all__ = [
     "config",
+    "export_pdf",
     "orchestrator",
     "schema",
     "security",

@@ -40,5 +40,13 @@
   - `layout_rtl/HEBREW_MISSING_RTL` [S04] Hebrew text in shape 'content_bullet_text_0' is missing OpenXML rtl='1' (got rtl='0').
   - `layout_rtl/HEBREW_WRONG_ALIGNMENT` [S04] Hebrew text in shape 'content_bullet_text_0' must be right-aligned (got algn='l').
   - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
+  - `layout_rtl/FONT_BELOW_MINIMUM` [S04] Text in 'content_bullet_text_0' has font size 6.0pt below minimum 10.5pt.
 - **Passed After Remediation:** `True`
 - **How Handled:** Deterministic layout_rtl validator identified exact slide S04 and flagged bounds, RTL, alignment, and minimum font violations. Rebuilding cleanly from spec resolved all errors.
